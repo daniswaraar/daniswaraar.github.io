@@ -1,71 +1,85 @@
 /* ==========================================================================
-   Portfolio Application Controller (v2 — Visual-First & 3D World Synced)
+   Daniswara Portfolio Controller (Adika Ananda style)
+   - Dark / Light theme toggle (persisted)
+   - Bilingual ID / EN switcher (persisted)
+   - Scroll-progress bar + active navbar pill tracking
+   - Featured KPR 4-screen spotlight + Modal + Lightbox
+   - Filterable Skills, Projects, and Year-grouped Certifications
+   - WhatsApp quick message form
    ========================================================================== */
 
-(function initPortfolioApp() {
+(function initApp() {
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA) return;
 
   const state = {
     lang: localStorage.getItem("daniswara_lang") === "en" ? "en" : "id",
+    theme: localStorage.getItem("daniswara_theme") === "light" ? "light" : "dark",
+    skillFilter: "all",
     projectFilter: "all",
     certFilter: "all",
-    activeProjectId: null,
-    activeImageIndex: 0,
-    lastFocusedEl: null,
+    spotlightIdx: 0,
+    modalProjectId: null,
+    modalImgIdx: 0,
+    lastFocused: null,
   };
 
-  const header = document.getElementById("site-header");
+  const progressBar = document.getElementById("scroll-progress");
+  const navLinks = document.querySelectorAll(".nav-link");
   const langButtons = document.querySelectorAll(".lang-btn");
+  const themeBtn = document.getElementById("theme-toggle");
   const menuToggle = document.getElementById("menu-toggle");
-  const mobileDrawer = document.getElementById("mobile-drawer");
+  const mobileDrawer = document.getElementById("mobile-menu");
 
-  const impactGrid = document.getElementById("impact-grid");
+  const aboutMeta = document.getElementById("about-meta");
+  const impactList = document.getElementById("impact-list");
+  const skillFilters = document.getElementById("skill-filters");
+  const skillsGrid = document.getElementById("skills-grid");
+  const spotlightCard = document.getElementById("spotlight-card");
   const projectFilters = document.getElementById("project-filters");
-  const projectsContainer = document.getElementById("projects-container");
-  const servicesList = document.getElementById("services-list");
-  const experienceTimeline = document.getElementById("experience-timeline");
-  const educationBand = document.getElementById("education-band");
+  const projectsGrid = document.getElementById("projects-grid");
   const certFilters = document.getElementById("cert-filters");
-  const certsList = document.getElementById("certs-list");
+  const certsBody = document.getElementById("certs-body");
+  const timelineList = document.getElementById("timeline-list");
+  const eduCard = document.getElementById("edu-card");
 
   const modal = document.getElementById("project-modal");
   const modalPanel = modal.querySelector(".modal-panel");
-  const modalCategory = document.getElementById("modal-category");
+  const modalCat = document.getElementById("modal-cat");
   const modalTitle = document.getElementById("modal-title");
   const modalGallery = document.getElementById("modal-gallery");
-  const modalCaseGrid = document.getElementById("modal-case-grid");
-  const modalWaCta = document.getElementById("modal-wa-cta");
+  const modalCase = document.getElementById("modal-case");
+  const modalWa = document.getElementById("modal-wa");
 
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
-  const lightboxCaption = document.getElementById("lightbox-caption");
+  const lightboxCap = document.getElementById("lightbox-cap");
 
-  function lbl(key) {
-    return DATA.ui[state.lang].labels[key] || key;
-  }
+  const contactForm = document.getElementById("contact-form");
+  const formFeedback = document.getElementById("form-feedback");
 
-  function escapeHtml(str) {
-    return String(str)
+  function esc(s) {
+    return String(s)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
 
-  function onScroll() {
-    if (!header) return;
-    header.classList.toggle("is-scrolled", window.scrollY > 24);
+  function lbl(key) {
+    return DATA.ui[state.lang].labels[key] || key;
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
 
-  function applyStaticTranslations() {
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+  }
+
+  function applyStaticText() {
     document.documentElement.lang = state.lang;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      const val = DATA.ui[state.lang][key];
-      if (typeof val === "string") el.textContent = val;
+      const k = el.getAttribute("data-i18n");
+      const v = DATA.ui[state.lang][k];
+      if (typeof v === "string") el.textContent = v;
     });
 
     langButtons.forEach((btn) => {
@@ -73,77 +87,139 @@
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
-
-    document.dispatchEvent(new CustomEvent("portfolio:langchange", { detail: state.lang }));
   }
 
-  function renderImpact() {
-    impactGrid.innerHTML = DATA.impactMetrics
+  function renderAbout() {
+    aboutMeta.innerHTML = DATA.aboutMeta
       .map(
-        (item) => `
-        <div class="metric-item">
-          <dt class="metric-val">${escapeHtml(item.value)}</dt>
-          <dd class="metric-lbl">${escapeHtml(item.label[state.lang])}</dd>
+        (m) => `
+        <div class="meta-item">
+          <dt>${esc(m.k[state.lang])}</dt>
+          <dd>${esc(m.v[state.lang])}</dd>
+        </div>
+      `
+      )
+      .join("");
+
+    impactList.innerHTML = DATA.impact
+      .map(
+        (i) => `
+        <div class="impact-row">
+          <dt>${esc(i.val)}</dt>
+          <dd>${esc(i.lbl[state.lang])}</dd>
         </div>
       `
       )
       .join("");
   }
 
-  function renderProjectFilters() {
-    projectFilters.innerHTML = DATA.projectCategories
-      .map((cat) => {
-        const active = cat.id === state.projectFilter;
-        return `
-          <button
-            type="button"
-            role="tab"
-            class="filter-tab ${active ? "is-active" : ""}"
-            aria-selected="${active}"
-            data-project-filter="${cat.id}"
-          >${escapeHtml(cat.label[state.lang])}</button>
-        `;
+  function renderSkills() {
+    skillFilters.innerHTML = DATA.skillCategories
+      .map((c) => {
+        const active = c.id === state.skillFilter;
+        return `<button type="button" role="tab" class="filter-pill ${
+          active ? "is-active" : ""
+        }" aria-selected="${active}" data-skill-filter="${c.id}">${esc(
+          c.label[state.lang]
+        )}</button>`;
       })
+      .join("");
+
+    const items = DATA.skills.filter(
+      (s) => state.skillFilter === "all" || s.cat === state.skillFilter
+    );
+
+    skillsGrid.innerHTML = items
+      .map(
+        (s) => `
+        <article class="skill-card">
+          <span class="skill-badge" aria-hidden="true">${esc(s.code)}</span>
+          <h3 class="skill-name">${esc(s.name)}</h3>
+          <p class="skill-sub">${esc(s.sub)}</p>
+        </article>
+      `
+      )
       .join("");
   }
 
+  function renderSpotlight() {
+    const feat = DATA.projects.find((p) => p.featured);
+    if (!feat || !feat.images.length) return;
+    const img = feat.images[state.spotlightIdx] || feat.images[0];
+
+    spotlightCard.innerHTML = `
+      <div class="spotlight-media">
+        <img src="${esc(img.src)}" alt="${esc(img.caption[state.lang])}" width="1280" height="800" />
+      </div>
+      <div class="spotlight-body">
+        <span class="proj-cat">${esc(feat.categoryLabel[state.lang])}</span>
+        <h3 class="proj-title">${esc(feat.title[state.lang])}</h3>
+        <p class="proj-desc">${esc(feat.desc[state.lang])}</p>
+        <div class="spotlight-tabs" role="tablist" aria-label="Pilih layar mockup KPR">
+          ${feat.images
+            .map(
+              (im, idx) => `
+            <button type="button" role="tab" class="spot-tab ${
+              idx === state.spotlightIdx ? "is-active" : ""
+            }" aria-selected="${idx === state.spotlightIdx}" data-spot-idx="${idx}">${esc(
+                im.tab
+              )}</button>
+          `
+            )
+            .join("")}
+        </div>
+        <div class="proj-foot">
+          <span class="proj-stack">${esc(img.caption[state.lang])}</span>
+          <button type="button" class="text-action" data-open-project="${feat.id}">${esc(
+      lbl("openCase")
+    )}</button>
+        </div>
+      </div>
+    `;
+  }
+
   function renderProjects() {
-    const filtered = DATA.projects.filter(
-      (p) => state.projectFilter === "all" || p.categories.includes(state.projectFilter)
-    );
+    projectFilters.innerHTML = DATA.projectCategories
+      .map((c) => {
+        const active = c.id === state.projectFilter;
+        return `<button type="button" role="tab" class="filter-pill ${
+          active ? "is-active" : ""
+        }" aria-selected="${active}" data-project-filter="${c.id}">${esc(
+          c.label[state.lang]
+        )}</button>`;
+      })
+      .join("");
 
-    projectsContainer.innerHTML = filtered
-      .map((project, idx) => {
-        const isFeatured = project.featured && state.projectFilter === "all" && idx === 0;
-        const coverImg = project.images && project.images.length > 0 ? project.images[0] : null;
+    const list = DATA.projects.filter((p) => {
+      if (state.projectFilter === "all") return !p.featured;
+      return p.categories.includes(state.projectFilter);
+    });
 
-        const mediaHtml = coverImg
-          ? `<img src="${escapeHtml(coverImg.src)}" alt="${escapeHtml(
-              project.title[state.lang]
-            )}" width="1280" height="800" loading="lazy" />`
+    projectsGrid.innerHTML = list
+      .map((p) => {
+        const cover = p.images && p.images.length ? p.images[0] : null;
+        const media = cover
+          ? `<img src="${esc(cover.src)}" alt="${esc(p.title[state.lang])}" width="1280" height="800" loading="lazy" />`
           : `
-            <div class="mockup-placeholder">
-              <div class="mockup-top">
-                <span>${escapeHtml(project.categoryLabel[state.lang])}</span>
-                <span>16:10</span>
-              </div>
-              <div class="mockup-mid">${escapeHtml(lbl("mockupSlot"))}</div>
-              <div class="mockup-path">${escapeHtml(project.assetFolder)}</div>
+            <div class="proj-placeholder">
+              <div class="ph-top"><span>${esc(p.categoryLabel[state.lang])}</span><span>16:10</span></div>
+              <div class="ph-mid">${esc(lbl("slot"))}</div>
+              <div class="ph-path">${esc(p.assetFolder)}</div>
             </div>
           `;
 
         return `
-          <article class="project-card ${isFeatured ? "is-featured" : ""}">
-            <div class="project-media">${mediaHtml}</div>
-            <div class="project-body">
-              <span class="project-cat">${escapeHtml(project.categoryLabel[state.lang])}</span>
-              <h3 class="project-title">${escapeHtml(project.title[state.lang])}</h3>
-              <p class="project-oneline">${escapeHtml(project.oneline[state.lang])}</p>
-              <div class="project-foot">
-                <span class="project-badge">${escapeHtml(project.status[state.lang])}</span>
-                <button type="button" class="card-btn" data-open-project="${project.id}">
-                  ${escapeHtml(lbl("viewCase"))}
-                </button>
+          <article class="proj-card">
+            <div class="proj-media">${media}</div>
+            <div class="proj-body">
+              <span class="proj-cat">${esc(p.categoryLabel[state.lang])}</span>
+              <h3 class="proj-title">${esc(p.title[state.lang])}</h3>
+              <p class="proj-desc">${esc(p.desc[state.lang])}</p>
+              <div class="proj-foot">
+                <span class="proj-stack">${esc(p.tools)}</span>
+                <button type="button" class="text-action" data-open-project="${p.id}">${esc(
+          lbl("openCase")
+        )}</button>
               </div>
             </div>
           </article>
@@ -152,190 +228,153 @@
       .join("");
   }
 
-  function renderExperience() {
-    experienceTimeline.innerHTML = DATA.experience
-      .map(
-        (exp) => `
-        <article class="career-row ${exp.current ? "is-current" : ""}">
-          <div class="career-period">${escapeHtml(exp.period[state.lang])}</div>
-          <div>
-            <h3 class="career-role">${escapeHtml(exp.role)}</h3>
-            <p class="career-company">${escapeHtml(exp.company)}</p>
-          </div>
-          <p class="career-impact">${escapeHtml(exp.impact[state.lang])}</p>
-        </article>
-      `
-      )
+  function renderCerts() {
+    certFilters.innerHTML = DATA.certCategories
+      .map((c) => {
+        const active = c.id === state.certFilter;
+        return `<button type="button" role="tab" class="sheet-filter-btn ${
+          active ? "is-active" : ""
+        }" aria-selected="${active}" data-cert-filter="${c.id}">${esc(
+          c.label[state.lang]
+        )}</button>`;
+      })
       .join("");
 
-    educationBand.innerHTML = `
-      <h3 class="edu-title">${escapeHtml(DATA.education.degree[state.lang])}</h3>
-      <span class="edu-meta">${escapeHtml(DATA.education.meta)}</span>
-    `;
-  }
+    const filtered = DATA.certifications.filter(
+      (c) => state.certFilter === "all" || c.cat === state.certFilter
+    );
 
-  function renderCertFilters() {
-    certFilters.innerHTML = DATA.certCategories
-      .map((cat) => {
-        const active = cat.id === state.certFilter;
+    const years = [...new Set(filtered.map((c) => c.year))];
+    certsBody.innerHTML = years
+      .map((yr) => {
+        const rows = filtered.filter((c) => c.year === yr);
         return `
-          <button
-            type="button"
-            role="tab"
-            class="filter-tab ${active ? "is-active" : ""}"
-            aria-selected="${active}"
-            data-cert-filter="${cat.id}"
-          >${escapeHtml(cat.label[state.lang])}</button>
+          <div class="year-group">
+            <div class="year-label">${esc(yr)}</div>
+            <div class="cert-rows">
+              ${rows
+                .map(
+                  (r) => `
+                <article class="cert-item">
+                  <div>
+                    <h4 class="cert-title">${esc(r.name[state.lang])}</h4>
+                    <p class="cert-meta">${esc(r.meta)}</p>
+                  </div>
+                  <span class="cert-tag">${esc(r.tag)}</span>
+                </article>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
         `;
       })
       .join("");
   }
 
-  function renderCerts() {
-    const filtered = DATA.certifications.filter(
-      (c) => state.certFilter === "all" || c.category === state.certFilter
-    );
+  function renderExperience() {
+    eduCard.innerHTML = `
+      <h3>${esc(DATA.education.title[state.lang])}</h3>
+      <p>${esc(DATA.education.sub[state.lang])}</p>
+    `;
 
-    certsList.innerHTML = filtered
+    timelineList.innerHTML = DATA.experience
       .map(
-        (cert) => `
-        <article class="cert-card">
-          <div class="cert-meta">
-            <span class="cert-cat">${escapeHtml(cert.categoryLabel)}</span>
-            <span>${escapeHtml(cert.date)}</span>
-          </div>
-          <h3 class="cert-name">${escapeHtml(cert.name[state.lang])}</h3>
-          <p class="cert-id">${escapeHtml(cert.issuerId)}</p>
-        </article>
-      `
-      )
-      .join("");
-  }
-
-  function renderServices() {
-    servicesList.innerHTML = DATA.services
-      .map(
-        (srv) => `
-        <li class="service-pill">
-          <span class="service-pill-num">${escapeHtml(srv.num)}</span>
-          <span>${escapeHtml(srv.text[state.lang])}</span>
+        (e) => `
+        <li class="tl-item">
+          <div class="tl-period">${esc(e.period[state.lang])}</div>
+          <h3 class="tl-role">${esc(e.role)}</h3>
+          <p class="tl-company">${esc(e.company)}</p>
+          <p class="tl-impact">${esc(e.impact[state.lang])}</p>
         </li>
       `
       )
       .join("");
   }
 
-  function renderModalContent() {
-    const project = DATA.projects.find((p) => p.id === state.activeProjectId);
-    if (!project) return;
+  function renderModal() {
+    const p = DATA.projects.find((x) => x.id === state.modalProjectId);
+    if (!p) return;
 
-    modalCategory.textContent = `${project.categoryLabel[state.lang]} · ${project.status[state.lang]}`;
-    modalTitle.textContent = project.title[state.lang];
+    modalCat.textContent = p.categoryLabel[state.lang];
+    modalTitle.textContent = p.title[state.lang];
 
-    const hasImages = project.images && project.images.length > 0;
-    if (hasImages) {
-      const idx = Math.min(state.activeImageIndex, project.images.length - 1);
-      const current = project.images[idx];
-      const thumbsHtml =
-        project.images.length > 1
-          ? `<div class="gallery-thumbs">
-              ${project.images
-                .map(
-                  (img, i) => `
-                  <button type="button" class="thumb-btn ${
-                    i === idx ? "is-active" : ""
-                  }" data-thumb-idx="${i}" aria-label="${escapeHtml(img.caption[state.lang])}">
-                    <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.caption[state.lang])}" width="320" height="180" />
-                  </button>
-                `
-                )
-                .join("")}
-            </div>`
-          : "";
-
+    if (p.images && p.images.length) {
+      const idx = Math.min(state.modalImgIdx, p.images.length - 1);
+      const cur = p.images[idx];
       modalGallery.innerHTML = `
-        <div class="gallery-stage">
-          <img src="${escapeHtml(current.src)}" alt="${escapeHtml(
-        current.caption[state.lang]
-      )}" width="1280" height="720" />
-          <button type="button" class="gallery-zoom-btn" data-open-lightbox>${escapeHtml(
-            lbl("zoom")
-          )}</button>
+        <div class="modal-stage">
+          <img src="${esc(cur.src)}" alt="${esc(cur.caption[state.lang])}" width="1280" height="720" />
+          <button type="button" class="zoom-btn" data-open-lightbox>${esc(lbl("zoom"))}</button>
         </div>
-        <p class="gallery-caption">${escapeHtml(current.caption[state.lang])}</p>
-        ${thumbsHtml}
+        ${
+          p.images.length > 1
+            ? `<div class="modal-thumbs">${p.images
+                .map(
+                  (im, i) => `
+                <button type="button" class="m-thumb ${
+                  i === idx ? "is-active" : ""
+                }" data-m-thumb="${i}" aria-label="${esc(im.caption[state.lang])}">
+                  <img src="${esc(im.src)}" alt="${esc(im.caption[state.lang])}" width="320" height="180" />
+                </button>
+              `
+                )
+                .join("")}</div>`
+            : ""
+        }
       `;
     } else {
       modalGallery.innerHTML = `
-        <div class="gallery-stage">
-          <div class="mockup-placeholder">
-            <div class="mockup-top">
-              <span>${escapeHtml(project.categoryLabel[state.lang])}</span>
-              <span>16:10</span>
-            </div>
-            <div class="mockup-mid">${escapeHtml(lbl("mockupSlot"))}</div>
-            <div class="mockup-path">${escapeHtml(project.assetFolder)}</div>
+        <div class="modal-stage">
+          <div class="proj-placeholder">
+            <div class="ph-top"><span>${esc(p.categoryLabel[state.lang])}</span><span>16:10</span></div>
+            <div class="ph-mid">${esc(lbl("slot"))}</div>
+            <div class="ph-path">${esc(p.assetFolder)}</div>
           </div>
         </div>
       `;
     }
 
-    modalCaseGrid.innerHTML = `
-      <div class="case-block">
-        <h3 class="case-block-label">${escapeHtml(lbl("problem"))}</h3>
-        <p class="case-block-text">${escapeHtml(project.problem[state.lang])}</p>
-      </div>
-      <div class="case-block">
-        <h3 class="case-block-label">${escapeHtml(lbl("solution"))}</h3>
-        <p class="case-block-text">${escapeHtml(project.solution[state.lang])}</p>
-      </div>
-      <div class="case-block">
-        <h3 class="case-block-label">${escapeHtml(lbl("tools"))}</h3>
-        <p class="case-block-text">${escapeHtml(project.tools)}</p>
-      </div>
-      <div class="case-block">
-        <h3 class="case-block-label">${escapeHtml(lbl("impact"))}</h3>
-        <p class="case-block-text">${escapeHtml(project.impact[state.lang])}</p>
-      </div>
+    modalCase.innerHTML = `
+      <div class="case-box"><h3>${esc(lbl("problem"))}</h3><p>${esc(p.problem[state.lang])}</p></div>
+      <div class="case-box"><h3>${esc(lbl("solution"))}</h3><p>${esc(p.solution[state.lang])}</p></div>
+      <div class="case-box"><h3>${esc(lbl("tools"))}</h3><p>${esc(p.tools)}</p></div>
+      <div class="case-box"><h3>${esc(lbl("impact"))}</h3><p>${esc(p.impact[state.lang])}</p></div>
     `;
 
-    const waText =
+    const msg =
       state.lang === "en"
-        ? `Hi Daniswara, I saw your "${project.title.en}" case study and would like to discuss a similar system.`
-        : `Halo Daniswara, saya melihat studi kasus "${project.title.id}" dan tertarik mendiskusikan sistem serupa.`;
-    modalWaCta.href = `https://wa.me/6283865643727?text=${encodeURIComponent(waText)}`;
+        ? `Hi Daniswara, I saw your "${p.title.en}" case study and would like to discuss a similar system.`
+        : `Halo Daniswara, saya melihat studi kasus "${p.title.id}" dan tertarik mendiskusikan sistem serupa.`;
+    modalWa.href = `https://wa.me/6283865643727?text=${encodeURIComponent(msg)}`;
   }
 
-  function openProjectModal(projectId) {
-    state.lastFocusedEl = document.activeElement;
-    state.activeProjectId = projectId;
-    state.activeImageIndex = 0;
-    renderModalContent();
+  function openModal(id) {
+    state.lastFocused = document.activeElement;
+    state.modalProjectId = id;
+    state.modalImgIdx = 0;
+    renderModal();
     modal.hidden = false;
     document.body.classList.add("no-scroll");
     modalPanel.focus();
   }
 
-  function closeProjectModal() {
+  function closeModal() {
     modal.hidden = true;
-    state.activeProjectId = null;
-    if (lightbox.hidden && mobileDrawer.hidden) {
-      document.body.classList.remove("no-scroll");
-    }
-    if (state.lastFocusedEl && typeof state.lastFocusedEl.focus === "function") {
-      state.lastFocusedEl.focus();
-    }
+    state.modalProjectId = null;
+    if (lightbox.hidden && mobileDrawer.hidden) document.body.classList.remove("no-scroll");
+    if (state.lastFocused && typeof state.lastFocused.focus === "function") state.lastFocused.focus();
   }
 
   function openLightbox() {
-    const project = DATA.projects.find((p) => p.id === state.activeProjectId);
-    if (!project || !project.images || !project.images.length) return;
-    const current = project.images[state.activeImageIndex];
-    lightboxImg.src = current.src;
-    lightboxImg.alt = current.caption[state.lang];
-    lightboxCaption.textContent = current.caption[state.lang];
+    const p = DATA.projects.find((x) => x.id === state.modalProjectId);
+    if (!p || !p.images.length) return;
+    const cur = p.images[state.modalImgIdx];
+    lightboxImg.src = cur.src;
+    lightboxImg.alt = cur.caption[state.lang];
+    lightboxCap.textContent = cur.caption[state.lang];
     lightbox.hidden = false;
-    document.getElementById("lightbox-close-btn").focus();
+    document.getElementById("lightbox-close").focus();
   }
 
   function closeLightbox() {
@@ -353,22 +392,45 @@
   function closeDrawer() {
     mobileDrawer.hidden = true;
     menuToggle.setAttribute("aria-expanded", "false");
-    if (modal.hidden && lightbox.hidden) {
-      document.body.classList.remove("no-scroll");
-    }
+    if (modal.hidden && lightbox.hidden) document.body.classList.remove("no-scroll");
   }
 
   function renderAll() {
-    applyStaticTranslations();
-    renderImpact();
-    renderProjectFilters();
+    applyTheme();
+    applyStaticText();
+    renderAbout();
+    renderSkills();
+    renderSpotlight();
     renderProjects();
-    renderExperience();
-    renderCertFilters();
     renderCerts();
-    renderServices();
-    if (state.activeProjectId) renderModalContent();
+    renderExperience();
+    if (state.modalProjectId) renderModal();
   }
+
+  // Scroll progress bar & active nav pill
+  const sectionIds = ["home", "about", "skills", "projects", "certifications", "experience"];
+  function onScroll() {
+    const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    const pct = Math.min(Math.max((window.scrollY / max) * 100, 0), 100);
+    if (progressBar) progressBar.style.width = `${pct}%`;
+
+    let active = "home";
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= 160) active = id;
+    }
+    navLinks.forEach((a) => {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === active);
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Theme & Language toggles
+  themeBtn.addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("daniswara_theme", state.theme);
+    applyTheme();
+  });
 
   langButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -381,93 +443,108 @@
     });
   });
 
-  if (menuToggle) {
-    menuToggle.addEventListener("click", () => {
-      if (mobileDrawer.hidden) openDrawer();
-      else closeDrawer();
-    });
-  }
+  menuToggle.addEventListener("click", () => {
+    if (mobileDrawer.hidden) openDrawer();
+    else closeDrawer();
+  });
 
-  document.addEventListener("click", (evt) => {
-    const target = evt.target;
-    if (!(target instanceof Element)) return;
+  contactForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("msg-name").value.trim();
+    const topic = document.getElementById("msg-topic").value.trim();
+    const body = document.getElementById("msg-body").value.trim();
+    const text = `Halo Daniswara, saya ${name}.\nKebutuhan: ${topic}\n\n${body}`;
+    formFeedback.textContent = lbl("sentOk");
+    window.open(
+      `https://wa.me/6283865643727?text=${encodeURIComponent(text)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  });
 
-    const projFilterBtn = target.closest("[data-project-filter]");
-    if (projFilterBtn) {
-      state.projectFilter = projFilterBtn.getAttribute("data-project-filter");
-      renderProjectFilters();
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    if (!(t instanceof Element)) return;
+
+    const sf = t.closest("[data-skill-filter]");
+    if (sf) {
+      state.skillFilter = sf.getAttribute("data-skill-filter");
+      renderSkills();
+      return;
+    }
+
+    const st = t.closest("[data-spot-idx]");
+    if (st) {
+      state.spotlightIdx = Number(st.getAttribute("data-spot-idx")) || 0;
+      renderSpotlight();
+      return;
+    }
+
+    const pf = t.closest("[data-project-filter]");
+    if (pf) {
+      state.projectFilter = pf.getAttribute("data-project-filter");
       renderProjects();
       return;
     }
 
-    const certFilterBtn = target.closest("[data-cert-filter]");
-    if (certFilterBtn) {
-      state.certFilter = certFilterBtn.getAttribute("data-cert-filter");
-      renderCertFilters();
+    const cf = t.closest("[data-cert-filter]");
+    if (cf) {
+      state.certFilter = cf.getAttribute("data-cert-filter");
       renderCerts();
       return;
     }
 
-    const openProjBtn = target.closest("[data-open-project]");
-    if (openProjBtn) {
-      openProjectModal(openProjBtn.getAttribute("data-open-project"));
+    const op = t.closest("[data-open-project]");
+    if (op) {
+      openModal(op.getAttribute("data-open-project"));
       return;
     }
 
-    const thumbBtn = target.closest("[data-thumb-idx]");
-    if (thumbBtn) {
-      state.activeImageIndex = Number(thumbBtn.getAttribute("data-thumb-idx")) || 0;
-      renderModalContent();
+    const mt = t.closest("[data-m-thumb]");
+    if (mt) {
+      state.modalImgIdx = Number(mt.getAttribute("data-m-thumb")) || 0;
+      renderModal();
       return;
     }
 
-    if (target.closest("[data-open-lightbox]")) {
+    if (t.closest("[data-open-lightbox]")) {
       openLightbox();
       return;
     }
-
-    if (target.closest("[data-close-lightbox]")) {
+    if (t.closest("[data-close-lightbox]")) {
       closeLightbox();
       return;
     }
-
-    if (target.closest("[data-close-modal]")) {
-      closeProjectModal();
+    if (t.closest("[data-close-modal]")) {
+      closeModal();
       return;
     }
-
-    if (target.closest("[data-close-drawer]")) {
+    if (t.closest("[data-close-drawer]")) {
       closeDrawer();
     }
   });
 
-  document.addEventListener("keydown", (evt) => {
-    if (evt.key === "Escape") {
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
       if (!lightbox.hidden) closeLightbox();
-      else if (!modal.hidden) closeProjectModal();
+      else if (!modal.hidden) closeModal();
       else if (!mobileDrawer.hidden) closeDrawer();
     }
   });
 
-  const yearEl = document.getElementById("footer-year");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+  const yr = document.getElementById("footer-year");
+  if (yr) yr.textContent = String(new Date().getFullYear());
 
-  if (DATA.assets && DATA.assets.heroBg) {
-    const heroBgImg = document.getElementById("hero-flora-bg");
-    if (heroBgImg) {
-      heroBgImg.src = DATA.assets.heroBg;
-      heroBgImg.hidden = false;
-    }
-  }
   if (DATA.assets && DATA.assets.portrait) {
-    const portraitImg = document.getElementById("portrait-img");
-    const portraitPlaceholder = document.getElementById("portrait-placeholder");
-    if (portraitImg) {
-      portraitImg.src = DATA.assets.portrait;
-      portraitImg.hidden = false;
+    const img = document.getElementById("hero-portrait-img");
+    const fb = document.getElementById("hero-portrait-fallback");
+    if (img) {
+      img.src = DATA.assets.portrait;
+      img.hidden = false;
     }
-    if (portraitPlaceholder) portraitPlaceholder.hidden = true;
+    if (fb) fb.hidden = true;
   }
 
   renderAll();
+  onScroll();
 })();

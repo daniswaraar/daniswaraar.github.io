@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniswara Al Ghaniy Rodhy | Oil &amp; Gas Engineer &amp; Systems Builder</title>
+  <meta name="description" content="Portofolio Daniswara Al Ghaniy Rodhy, S.T. Planning &amp; Evaluation Engineer (PT Pertamina Hulu Rokan) &amp; Business Systems Builder." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skipToContent">Langsung ke konten</a>
+
+  <!-- FIXED FULL-SCREEN THREE.JS 3D WORLD -->
+  <div class="world-stage" aria-hidden="true">
+    <canvas id="three-world" class="three-world-canvas"></canvas>
+    <img
+      id="hero-flora-bg"
+      alt=""
+      class="world-flora-layer"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      hidden
+    />
+    <div class="world-vignette"></div>
+  </div>
+
+  <!-- FLOATING TOP BAR -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#hero" aria-label="Daniswara Al Ghaniy Rodhy">
+        <span class="brand-mark" aria-hidden="true">DR</span>
+        <span class="brand-name">DANISWARA<span class="brand-accent">.</span></span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#work" data-i18n="nav.work">Proyek</a>
+        <a href="#experience" data-i18n="nav.experience">Karir</a>
+        <a href="#certifications" data-i18n="nav.certifications">Sertifikasi</a>
+        <a href="#contact" data-i18n="nav.contact">Kontak</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="id" aria-pressed="true">ID</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">
+          Jeda 3D
+        </button>
+
+        <a class="btn btn-primary btn-sm header-cta" href="https://wa.me/6283865643727?text=Halo%20Daniswara%2C%20saya%20ingin%20diskusi%20proyek%20atau%20kolaborasi." target="_blank" rel="noopener noreferrer" data-i18n="nav.cta">
+          WhatsApp
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Buka menu navigasi"
+        >
+          <span class="menu-bar" aria-hidden="true"></span>
+          <span class="menu-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE DRAWER -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-backdrop" data-close-drawer></div>
+    <nav class="mobile-drawer-panel" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-head">
+        <span class="brand-name">DANISWARA<span class="brand-accent">.</span></span>
+        <button type="button" class="icon-btn" data-close-drawer aria-label="Tutup menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="#work" data-close-drawer data-i18n="nav.work">Proyek</a>
+        <a href="#experience" data-close-drawer data-i18n="nav.experience">Karir</a>
+        <a href="#certifications" data-close-drawer data-i18n="nav.certifications">Sertifikasi</a>
+        <a href="#contact" data-close-drawer data-i18n="nav.contact">Kontak</a>
+      </div>
+      <div class="mobile-drawer-foot">
+        <a class="btn btn-primary btn-block" href="https://wa.me/6283865643727?text=Halo%20Daniswara%2C%20saya%20ingin%20diskusi%20proyek." target="_blank" rel="noopener noreferrer" data-i18n="nav.cta">
+          WhatsApp
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main-content" class="content-layer">
+    <!-- 01 / FULL-VIEWPORT 3D CINEMATIC HERO (Kage / JAWA framing) -->
+    <section class="hero" id="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div class="hero-top">
+          <p class="chapter-meta">
+            <span class="mono-num">01</span>
+            <span aria-hidden="true">/</span>
+            <span data-i18n="hero.meta">OIL &amp; GAS ENGINEER · SYSTEMS &amp; AUTOMATION</span>
+          </p>
+
+          <h1 id="hero-heading" class="hero-headline">
+            <span data-i18n="hero.line1">Disiplin</span>
+            <em class="serif-italic" data-i18n="hero.lineAccent">hulu migas</em><span data-i18n="hero.line2">,</span><br />
+            <span data-i18n="hero.line3">dalam sistem bisnis nyata.</span>
+          </h1>
+
+          <p class="hero-sub" data-i18n="hero.sub">
+            Planning &amp; Evaluation Engineer di PT Pertamina Hulu Rokan &amp; pembangun dashboard keuangan, kontrol stok, dan otomasi kerja.
+          </p>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#work" data-i18n="hero.ctaWork">Lihat Proyek</a>
+            <a class="btn btn-secondary" href="#contact" data-i18n="hero.ctaClient">Diskusi Proyek</a>
+          </div>
+        </div>
+
+        <!-- Portrait Slot (Compact, sleek, ready for drop-in PNG) -->
+        <aside class="hero-portrait" aria-label="Portrait Daniswara">
+          <div class="portrait-card">
+            <img
+              id="portrait-img"
+              alt="Daniswara Al Ghaniy Rodhy"
+              class="portrait-img"
+              width="800"
+              height="1000"
+              fetchpriority="high"
+              hidden
+            />
+            <div class="portrait-placeholder" id="portrait-placeholder">
+              <span class="placeholder-monogram" aria-hidden="true">DAR</span>
+              <span class="placeholder-spec">assets/portrait/daniswara-portrait.png</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Kage-style Giant Display Wordmark + Chapter Rail at Bottom of Hero -->
+      <div class="container hero-bottom">
+        <div class="hero-wordmark" aria-hidden="true">DANISWARA</div>
+        <div class="hero-rail">
+          <a href="#hero" class="rail-num is-active">01</a>
+          <a href="#work" class="rail-num">02</a>
+          <a href="#experience" class="rail-num">03</a>
+          <a href="#certifications" class="rail-num">04</a>
+          <a href="#contact" class="rail-num">05</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT METRICS BAR (4 Real CV Numbers, Ultra-Concise) -->
+    <section class="metrics-bar" aria-label="Verified Impact">
+      <div class="container">
+        <dl class="metrics-grid" id="impact-grid"></dl>
+      </div>
+    </section>
+
+    <!-- 02 / SELECTED WORK (Visual-First Showcase) -->
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="chapter-meta">
+              <span class="mono-num">02</span>
+              <span aria-hidden="true">/</span>
+              <span data-i18n="work.kicker">PROYEK PILIHAN</span>
+            </p>
+            <h2 id="work-heading" class="section-title" data-i18n="work.title">Sistem &amp; Otomasi</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter proyek" id="project-filters"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-container"></div>
+      </div>
+    </section>
+
+    <!-- 03 / CAREER & EDUCATION (Clean Scannable Rows) -->
+    <section class="section" id="experience" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="chapter-meta">
+              <span class="mono-num">03</span>
+              <span aria-hidden="true">/</span>
+              <span data-i18n="experience.kicker">JEJAK KARIR</span>
+            </p>
+            <h2 id="experience-heading" class="section-title" data-i18n="experience.title">Pengalaman &amp; Pendidikan</h2>
+          </div>
+        </div>
+
+        <div class="career-list" id="experience-timeline"></div>
+        <div class="edu-strip" id="education-band"></div>
+      </div>
+    </section>
+
+    <!-- 04 / CERTIFICATIONS (Compact Filterable Grid) -->
+    <section class="section" id="certifications" aria-labelledby="certs-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="chapter-meta">
+              <span class="mono-num">04</span>
+              <span aria-hidden="true">/</span>
+              <span data-i18n="certs.kicker">SERTIFIKASI</span>
+            </p>
+            <h2 id="certs-heading" class="section-title" data-i18n="certs.title">Kredensial Resmi</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter sertifikasi" id="cert-filters"></div>
+        </div>
+
+        <div class="certs-grid" id="certs-list"></div>
+      </div>
+    </section>
+
+    <!-- 05 / SERVICES & CONTACT (Unified Closing Section) -->
+    <section class="section section-contact" id="contact" aria-labelledby="contact-heading">
+      <div class="container contact-layout">
+        <div class="contact-left">
+          <p class="chapter-meta">
+            <span class="mono-num">05</span>
+            <span aria-hidden="true">/</span>
+            <span data-i18n="contact.kicker">LAYANAN &amp; KONTAK</span>
+          </p>
+          <h2 id="contact-heading" class="section-title" data-i18n="contact.title">Mari bangun sistem yang rapi untuk bisnis Anda.</h2>
+
+          <ul class="service-pills" id="services-list"></ul>
+        </div>
+
+        <div class="contact-channels">
+          <a class="channel-row" href="https://wa.me/6283865643727?text=Halo%20Daniswara%2C%20saya%20melihat%20portofolio%20Anda%20dan%20ingin%20berdiskusi." target="_blank" rel="noopener noreferrer">
+            <span class="channel-label">WhatsApp</span>
+            <span class="channel-value">+62 838-6564-3727</span>
+          </a>
+          <a class="channel-row" href="mailto:danisrodhy@gmail.com">
+            <span class="channel-label">Email</span>
+            <span class="channel-value">danisrodhy@gmail.com</span>
+          </a>
+          <a class="channel-row" href="https://www.linkedin.com/in/daniswaraar/" target="_blank" rel="noopener noreferrer">
+            <span class="channel-label">LinkedIn</span>
+            <span class="channel-value">linkedin.com/in/daniswaraar</span>
+          </a>
+          <a class="channel-row" href="https://github.com/daniswaraar" target="_blank" rel="noopener noreferrer">
+            <span class="channel-label">GitHub</span>
+            <span class="channel-value">github.com/daniswaraar</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer content-layer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; <span id="footer-year">2026</span> Daniswara Al Ghaniy Rodhy, S.T.</p>
+      <p class="footer-note" data-i18n="footer.note">Jakarta Selatan · Anggota IATMI (2025-2027)</p>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL (Full Problem -> Solution -> Tools -> Impact + 4-Screen Gallery) -->
+  <div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" tabindex="-1">
+      <div class="modal-header">
+        <div>
+          <p class="modal-category" id="modal-category"></p>
+          <h2 class="modal-title" id="modal-title"></h2>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close-btn" data-close-modal aria-label="Tutup detail proyek">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-gallery" id="modal-gallery"></div>
+        <div class="modal-case-grid" id="modal-case-grid"></div>
+      </div>
+
+      <div class="modal-footer">
+        <a class="btn btn-primary" id="modal-wa-cta" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modal.cta">
+          Diskusikan Sistem Serupa
+        </a>
+        <button type="button" class="btn btn-secondary" data-close-modal data-i18n="modal.close">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Perbesar tampilan mockup" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-content">
+      <button type="button" class="icon-btn lightbox-close" id="lightbox-close-btn" data-close-lightbox aria-label="Tutup perbesar gambar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="js/three.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/three-world.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

@@ -120,25 +120,18 @@
           </div>
         </div>
 
-        <!-- Centerpiece Portrait Cutout Slot -->
+        <!-- Centerpiece 3D Glossy Figure (with Adika-style figure/portrait toggle) -->
         <div class="hero-center">
-          <div class="portrait-stage">
+          <div class="portrait-stage" id="hero-3d-stage">
             <img
-              id="hero-portrait-img"
-              alt="Daniswara Al Ghaniy Rodhy"
-              class="portrait-cutout"
+              id="hero-figure-img"
+              src="assets/portrait/hero-3d-figure.jpg"
+              alt="3D Obsidian Chrome Centerpiece"
+              class="hero-figure-3d"
               width="680"
               height="850"
               fetchpriority="high"
-              hidden
             />
-            <div class="portrait-fallback" id="hero-portrait-fallback">
-              <div class="fallback-ring">
-                <span class="fallback-initials">DR</span>
-              </div>
-              <p class="fallback-hint" data-i18n="hero.portraitSlot">Slot Foto Cutout PNG</p>
-              <code class="fallback-path">assets/portrait/daniswara-portrait.png</code>
-            </div>
           </div>
         </div>
 
@@ -215,6 +208,33 @@
         <!-- Category Filters + Bento Grid -->
         <div class="filter-pills" role="tablist" aria-label="Filter proyek" id="project-filters"></div>
         <div class="projects-bento" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4B. SYSTEM DESIGN INTERSTITIAL (Adika Ananda diagonal tilted UI wall collage) -->
+    <section class="showcase-band" aria-labelledby="showcase-title">
+      <div class="container showcase-inner">
+        <div class="showcase-copy">
+          <h2 id="showcase-title" class="gradient-heading" data-i18n="showcase.title">Desain sistem</h2>
+          <p class="showcase-sub" data-i18n="showcase.sub">
+            Migas, properti, klinik, dan gudang — dirancang layar demi layar untuk kerja nyata.
+          </p>
+        </div>
+
+        <div class="showcase-wall" aria-hidden="true">
+          <div class="wall-col col-a">
+            <img src="assets/projects/kpr/01-executive-overview.jpg" alt="" loading="lazy" width="640" height="400" />
+            <img src="assets/projects/phr/01-dashboard.jpg" alt="" loading="lazy" width="640" height="400" />
+          </div>
+          <div class="wall-col col-b">
+            <img src="assets/projects/tender/01-tender-dashboard.jpg" alt="" loading="lazy" width="640" height="400" />
+            <img src="assets/projects/kpr/02-rab-approval.jpg" alt="" loading="lazy" width="640" height="400" />
+          </div>
+          <div class="wall-col col-c">
+            <img src="assets/projects/clinic/01-pos-stock.jpg" alt="" loading="lazy" width="640" height="400" />
+            <img src="assets/projects/stock/01-stock-control.jpg" alt="" loading="lazy" width="640" height="400" />
+          </div>
+        </div>
       </div>
     </section>
 

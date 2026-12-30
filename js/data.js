@@ -35,6 +35,8 @@ window.PORTFOLIO_DATA = {
       "skills.sub": "Engineering, Sistem & Otomasi",
       "projects.title": "Proyek",
       "projects.sub": "Studi Kasus & Sistem Operasional",
+      "showcase.title": "Desain sistem",
+      "showcase.sub": "Migas, properti, klinik, dan gudang, dirancang layar demi layar untuk kerja nyata.",
       "certs.title": "Sertifikasi",
       "certs.sub": "8 Kredensial Resmi Migas, HSE & Komersial",
       "certs.sheetTitle": "Kredensial Terverifikasi",
@@ -92,6 +94,8 @@ window.PORTFOLIO_DATA = {
       "skills.sub": "Engineering, Systems & Automation",
       "projects.title": "Projects",
       "projects.sub": "Case Studies & Operational Systems",
+      "showcase.title": "System design",
+      "showcase.sub": "Oil & gas, property finance, clinics, and warehouses, crafted screen by screen.",
       "certs.title": "Certifications",
       "certs.sub": "8 Verified O&G, HSE & Commercial Credentials",
       "certs.sheetTitle": "Verified Credentials",
@@ -236,8 +240,10 @@ window.PORTFOLIO_DATA = {
         id: "Hemat ~Rp 1,3 Miliar/tahun biaya software vendor & risiko kontrak telat turun menjadi <5%.",
         en: "~IDR 1.3B/year vendor software cost avoidance & late contract risk reduced to <5%.",
       },
-      images: [],
-      assetFolder: "assets/projects/phr/01-dashboard.png",
+      images: [
+        { src: "assets/projects/phr/01-dashboard.jpg", caption: { id: "Dashboard Contract & Mitigation Monitoring PTK-007 (Regional 1, Zona Rokan, Zona 1 & 4)", en: "Contract & Mitigation Monitoring Dashboard PTK-007 (Regional 1, Zona Rokan, Zona 1 & 4)" } },
+      ],
+      assetFolder: "assets/projects/phr/01-dashboard.jpg",
     },
     {
       id: "pdsi-tender-automation",
@@ -265,8 +271,10 @@ window.PORTFOLIO_DATA = {
         id: "Menjaga kepatuhan submit 100% tepat waktu dan mempercepat verifikasi kesiapan lintas divisi.",
         en: "Supports 100% on-time bid compliance and faster cross-divisional readiness checks.",
       },
-      images: [],
-      assetFolder: "assets/projects/tender/01-tender-dashboard.png",
+      images: [
+        { src: "assets/projects/tender/01-tender-dashboard.jpg", caption: { id: "Tender Pipeline Dashboard & Otomasi Bot Telegram (Checklist & Generate Dokumen)", en: "Tender Pipeline Dashboard & Telegram Bot Automation (Checklist & Doc Generation)" } },
+      ],
+      assetFolder: "assets/projects/tender/01-tender-dashboard.jpg",
     },
     {
       id: "doctor-rodhy-clinic",
@@ -294,8 +302,10 @@ window.PORTFOLIO_DATA = {
         id: "Selisih stok berkurang drastis dan keputusan pengadaan obat menjadi jauh lebih cepat.",
         en: "Significantly reduced stock discrepancies and accelerated medicine restocking decisions.",
       },
-      images: [],
-      assetFolder: "assets/projects/clinic/01-pos-stock.png",
+      images: [
+        { src: "assets/projects/clinic/01-pos-stock.jpg", caption: { id: "Kasir Pasien & Pemotongan Stok Obat Otomatis (Doctor Rodhy Clinic)", en: "Patient Checkout POS & Automatic Pharmacy Stock Deduction (Doctor Rodhy Clinic)" } },
+      ],
+      assetFolder: "assets/projects/clinic/01-pos-stock.jpg",
     },
     {
       id: "building-material-stock",
@@ -323,8 +333,10 @@ window.PORTFOLIO_DATA = {
         id: "Mencegah kehabisan material laris dan memberi pemilik visibilitas gudang dalam satu layar.",
         en: "Prevents stockouts on core materials and gives owners single-screen warehouse visibility.",
       },
-      images: [],
-      assetFolder: "assets/projects/stock/01-stock-control.png",
+      images: [
+        { src: "assets/projects/stock/01-stock-control.jpg", caption: { id: "Stock Control Multi-Satuan & Reorder Point Alert (Toko Bangunan)", en: "Multi-UOM Stock Control & Reorder Point Alerts (Building Material Store)" } },
+      ],
+      assetFolder: "assets/projects/stock/01-stock-control.jpg",
     },
   ],
 

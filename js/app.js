@@ -535,14 +535,46 @@
   const yr = document.getElementById("footer-year");
   if (yr) yr.textContent = String(new Date().getFullYear());
 
+  // Subtle 3D tilt on Hero centerpiece figure (pure CSS transform, 60 FPS)
+  const heroStage = document.getElementById("hero-3d-stage");
+  const heroSection = document.getElementById("home");
+  if (heroStage && heroSection && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroSection.addEventListener(
+      "pointermove",
+      (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        heroStage.style.transform = `perspective(900px) rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg)`;
+      },
+      { passive: true }
+    );
+    heroSection.addEventListener("pointerleave", () => {
+      heroStage.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg)";
+    });
+  }
+
+  // Smooth scroll-reveal observer
+  const sections = document.querySelectorAll(".section, .showcase-band");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    sections.forEach((sec) => sec.classList.add("reveal"));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    sections.forEach((sec) => io.observe(sec));
+  }
+
   if (DATA.assets && DATA.assets.portrait) {
-    const img = document.getElementById("hero-portrait-img");
-    const fb = document.getElementById("hero-portrait-fallback");
-    if (img) {
-      img.src = DATA.assets.portrait;
-      img.hidden = false;
-    }
-    if (fb) fb.hidden = true;
+    const img = document.getElementById("hero-figure-img");
+    if (img) img.src = DATA.assets.portrait;
   }
 
   renderAll();

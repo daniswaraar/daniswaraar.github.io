@@ -535,23 +535,122 @@
   const yr = document.getElementById("footer-year");
   if (yr) yr.textContent = String(new Date().getFullYear());
 
-  // Subtle 3D tilt on Hero centerpiece figure (pure CSS transform, 60 FPS)
+  // Smooth 60 FPS 3D Scroll Choreography & Mouse Parallax (zero WebGL lag)
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const heroStage = document.getElementById("hero-3d-stage");
   const heroSection = document.getElementById("home");
-  if (heroStage && heroSection && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    heroSection.addEventListener(
-      "pointermove",
-      (e) => {
-        const rect = heroSection.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        heroStage.style.transform = `perspective(900px) rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg)`;
+  const heroWatermark = document.querySelector(".hero-watermark");
+  const heroOrbitals = document.querySelector(".orbital-arcs");
+  const tiltLeftCard = document.querySelector(".tilt-left");
+  const tiltRightCard = document.querySelector(".tilt-right");
+  const showcaseBand = document.querySelector(".showcase-band");
+  const showcaseWall = document.querySelector(".showcase-wall");
+  const wallColA = document.querySelector(".wall-col.col-a");
+  const wallColB = document.querySelector(".wall-col.col-b");
+  const wallColC = document.querySelector(".wall-col.col-c");
+
+  if (!prefersReduced) {
+    const motion = { mx: 0, my: 0, tmx: 0, tmy: 0, sy: 0, tsy: window.scrollY };
+
+    if (heroSection) {
+      heroSection.addEventListener(
+        "pointermove",
+        (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          motion.tmx = (e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
+          motion.tmy = (e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
+        },
+        { passive: true }
+      );
+      heroSection.addEventListener("pointerleave", () => {
+        motion.tmx = 0;
+        motion.tmy = 0;
+      });
+    }
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        motion.tsy = window.scrollY;
       },
       { passive: true }
     );
-    heroSection.addEventListener("pointerleave", () => {
-      heroStage.style.transform = "perspective(900px) rotateY(0deg) rotateX(0deg)";
-    });
+
+    function tick3D() {
+      motion.mx += (motion.tmx - motion.mx) * 0.08;
+      motion.my += (motion.tmy - motion.my) * 0.08;
+      motion.sy += (motion.tsy - motion.sy) * 0.12;
+
+      const heroH = heroSection ? heroSection.offsetHeight : 800;
+      const heroProg = Math.min(Math.max(motion.sy / Math.max(heroH, 1), 0), 1.2);
+
+      // 1. Hero 3D layered depth on scroll + pointer tilt
+      if (heroStage) {
+        const rotY = motion.mx * 16 + heroProg * 14;
+        const rotX = -motion.my * 10 - heroProg * 8;
+        const ty = heroProg * -52;
+        const sc = 1 + heroProg * 0.07;
+        heroStage.style.transform = `perspective(1000px) translate3d(0, ${ty.toFixed(1)}px, 0) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      }
+
+      if (heroWatermark) {
+        heroWatermark.style.transform = `translate3d(calc(-50% + ${(motion.mx * -26).toFixed(1)}px), ${(heroProg * 78).toFixed(1)}px, 0) scale(${(1 + heroProg * 0.06).toFixed(3)})`;
+      }
+
+      if (heroOrbitals) {
+        heroOrbitals.style.transform = `translate(-50%, -48%) rotate(${(heroProg * 36 + motion.mx * 8).toFixed(2)}deg) scale(${(1 + heroProg * 0.12).toFixed(3)})`;
+      }
+
+      if (tiltLeftCard && window.innerWidth > 680) {
+        tiltLeftCard.style.transform = `translate3d(0, ${(heroProg * -34).toFixed(1)}px, 0) rotate(${(-2.4 - heroProg * 3).toFixed(2)}deg)`;
+      }
+      if (tiltRightCard && window.innerWidth > 680) {
+        tiltRightCard.style.transform = `translate3d(0, ${(heroProg * -54).toFixed(1)}px, 0) rotate(${(2 + heroProg * 3.5).toFixed(2)}deg)`;
+      }
+
+      // 2. Scroll-driven 3D tilted UI wall collage (3 opposing depth columns)
+      if (showcaseBand && showcaseWall && window.innerWidth > 980) {
+        const rect = showcaseBand.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const prog = Math.min(Math.max((vh - rect.top) / (vh + rect.height), 0), 1);
+        const shift = (prog - 0.5) * 90;
+        const rotY = -16 + prog * 12;
+        const rotX = 6 - prog * 10;
+        showcaseWall.style.transform = `perspective(1100px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateZ(-4deg) scale(1.06)`;
+        if (wallColA) wallColA.style.transform = `translate3d(0, ${(-shift * 0.85).toFixed(1)}px, 0)`;
+        if (wallColB) wallColB.style.transform = `translate3d(0, ${(shift * 0.95 - 18).toFixed(1)}px, 0)`;
+        if (wallColC) wallColC.style.transform = `translate3d(0, ${(-shift * 0.75 + 16).toFixed(1)}px, 0)`;
+      }
+
+      requestAnimationFrame(tick3D);
+    }
+
+    requestAnimationFrame(tick3D);
+
+    // 3. Interactive 3D tilt on project cards on pointer hover
+    document.addEventListener(
+      "pointermove",
+      (e) => {
+        const card = e.target instanceof Element ? e.target.closest(".proj-card, .spotlight-card") : null;
+        if (!card || window.innerWidth <= 980) return;
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / Math.max(r.width, 1) - 0.5;
+        const py = (e.clientY - r.top) / Math.max(r.height, 1) - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${(px * 6).toFixed(2)}deg) rotateX(${(-py * 5).toFixed(2)}deg) translateY(-3px)`;
+      },
+      { passive: true }
+    );
+
+    document.addEventListener(
+      "pointerout",
+      (e) => {
+        const card = e.target instanceof Element ? e.target.closest(".proj-card, .spotlight-card") : null;
+        if (card && !card.contains(e.relatedTarget)) {
+          card.style.transform = "";
+        }
+      },
+      { passive: true }
+    );
   }
 
   // Smooth scroll-reveal observer

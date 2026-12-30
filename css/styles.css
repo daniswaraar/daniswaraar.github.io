@@ -428,6 +428,7 @@ button:not(:disabled),
   height: min(860px, 110vw);
   transform: translate(-50%, -48%);
   color: var(--text);
+  will-change: transform;
 }
 
 .hero-watermark {
@@ -442,6 +443,7 @@ button:not(:disabled),
   color: var(--watermark);
   white-space: nowrap;
   user-select: none;
+  will-change: transform;
 }
 
 .hero-stage {
@@ -968,11 +970,13 @@ button:not(:disabled),
   gap: 14px;
   transform: perspective(1000px) rotateY(-12deg) rotateZ(-5deg) scale(1.06);
   transform-origin: center center;
+  will-change: transform;
 }
 
 .wall-col {
   display: grid;
   gap: 14px;
+  will-change: transform;
 }
 
 .wall-col.col-b {

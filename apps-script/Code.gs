@@ -22,9 +22,7 @@
 
 const GEMINI_MODELS = [
   "gemini-flash-lite-latest",
-  "gemini-3-flash-preview",
-  "gemini-3.5-flash-lite",
-  "gemini-3.6-flash",
+  "gemini-2.0-flash-lite",
 ];
 
 const DAILY_LIMIT = 300; // Proteksi kuota harian global
@@ -105,8 +103,8 @@ function doPost(e) {
       system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
       contents: contents,
       generationConfig: {
-        temperature: 0.4,
-        maxOutputTokens: 700,
+        temperature: 0.3,
+        maxOutputTokens: 320,
         thinkingConfig: { thinkingBudget: 0 },
       },
     };

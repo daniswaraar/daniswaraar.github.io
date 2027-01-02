@@ -2676,12 +2676,12 @@ body.no-scroll .fab-stack {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  min-height: 48px;
-  padding: 0 22px;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
@@ -2690,8 +2690,8 @@ body.no-scroll .fab-stack {
 
 .fab-wa svg,
 .fab-ai svg {
-  width: 21px;
-  height: 21px;
+  width: 22px;
+  height: 22px;
 }
 
 .fab-wa {
@@ -2724,10 +2724,10 @@ body.no-scroll .fab-stack {
 .ai-chat-panel {
   position: fixed;
   right: 22px;
-  bottom: calc(138px + env(safe-area-inset-bottom));
+  bottom: calc(148px + env(safe-area-inset-bottom));
   z-index: 135;
-  width: min(460px, calc(100vw - 32px));
-  max-height: min(640px, 76vh);
+  width: min(480px, calc(100vw - 32px));
+  max-height: min(660px, 78vh);
   display: flex;
   flex-direction: column;
   border-radius: 22px;

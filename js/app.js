@@ -1074,6 +1074,11 @@
         ? "**Property Financial System (Subsidized KPR)** covers 6 modules for 120-unit FLPP developers: S-Curve, RAB approvals, HPP simulation, KYG & >90-day bank retention tracking, giving 5-second executive cash visibility."
         : "**Property Financial System (Subsidi KPR)** terdiri dari 6 modul untuk developer rumah subsidi (Kurva S, approval RAB, simulasi HPP, KYG & retensi bank >90 hari) agar kondisi kas terbaca dalam 5 detik.";
     }
+    if (low.includes("lulus") || low.includes("kuliah") || low.includes("upn") || low.includes("pendidikan") || low.includes("campus") || low.includes("degree") || low.includes("university")) {
+      return isEn
+        ? "Daniswara Al Ghaniy Rodhy, S.T. graduated in **Petroleum Engineering from UPN \"Veteran\" Yogyakarta** (2019-2023) and currently works as a Planning & Evaluation Engineer at **PT Pertamina Hulu Rokan (PHR)**."
+        : "Daniswara Al Ghaniy Rodhy, S.T. adalah lulusan **Teknik Perminyakan, UPN \"Veteran\" Yogyakarta** (2019-2023), dan saat ini bekerja sebagai Planning & Evaluation Engineer di **PT Pertamina Hulu Rokan (PHR)**.";
+    }
     if (low.includes("harga") || low.includes("biaya") || low.includes("price") || low.includes("cost") || low.includes("order") || low.includes("buat")) {
       return isEn
         ? "Custom system pricing & timelines depend on your workflow complexity. Click **Chat WA** (https://wa.me/6283865643727) or fill out the contact form below to discuss your needs directly with Daniswara."
@@ -1096,6 +1101,7 @@
 
     aiState.busy = true;
     if (aiSend) aiSend.disabled = true;
+    if (aiChips) aiChips.hidden = true;
     appendAiBubble("user", q);
     if (aiInput) aiInput.value = "";
     const thinkingEl = appendAiBubble("bot", s.thinking, true);
@@ -1104,10 +1110,13 @@
     const proxyUrl = (DATA.aiProxyUrl || "").trim();
 
     if (proxyUrl) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
       try {
         const res = await fetch(proxyUrl, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
+          signal: controller.signal,
           body: JSON.stringify({
             message: q,
             history: aiState.history.slice(-4),
@@ -1117,7 +1126,9 @@
         const json = await res.json();
         if (json && json.reply) reply = String(json.reply).trim();
       } catch (_) {
-        // Fallback smoothly if proxy unreachable
+        // Fallback smoothly if proxy times out (>12s) or unreachable
+      } finally {
+        clearTimeout(timer);
       }
     }
 

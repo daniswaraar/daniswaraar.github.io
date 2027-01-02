@@ -647,9 +647,10 @@
   contactForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("msg-name").value.trim();
+    const business = document.getElementById("msg-business").value.trim();
     const topic = document.getElementById("msg-topic").value.trim();
     const body = document.getElementById("msg-body").value.trim();
-    const text = `Halo Daniswara, saya ${name}.\nKebutuhan: ${topic}\n\n${body}`;
+    const text = `Halo Daniswara, saya ${name}.\nBidang Bisnis: ${business}\nKebutuhan: ${topic}\n\n${body}`;
     formFeedback.textContent = lbl("sentOk");
     window.open(
       `https://wa.me/6283865643727?text=${encodeURIComponent(text)}`,

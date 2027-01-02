@@ -374,6 +374,7 @@ window.PORTFOLIO_DATA = {
         en: "**Eliminates stock & cashier leakage (zero cash variance)**, accelerates project receivable collection via WhatsApp, and gives **full store visibility from Mobile & Telegram**.",
       },
       images: [
+        { src: "assets/projects/stock/telegram-bot-blue.jpg", caption: { id: "Bot Telegram Owner: Alert Instan Anti-Fraud Void Nota & Laporan Tutup Toko Otomatis", en: "Telegram Owner Bot: Instant Anti-Fraud Void Alerts & Automated Daily Closing Report" } },
         { src: "assets/projects/stock/01-dashboard.jpg", caption: { id: "Dashboard Ringkasan Toko: Omzet Harian, Kas Laci, Piutang Aktif & Stok Kritis", en: "Store Summary Dashboard: Daily Revenue, Cash Drawer, Active Receivables & Low Stock" } },
         { src: "assets/projects/stock/02-kasir-pos.jpg", caption: { id: "Kasir (POS) Material Multi-Satuan: Konversi Otomatis, Tempo/DP & Kirim Nota ke WA", en: "Multi-UOM Material POS: Automatic Conversion, Credit/DP & WhatsApp Receipts" } },
         { src: "assets/projects/stock/03-stok-uom.jpg", caption: { id: "Manajemen Stok & Konversi Multi-Satuan (850 SKU: DO/Sak, Ikat/Batang, Colt/m3, Dus/Kg)", en: "Inventory & Multi-Unit Conversion (850 SKUs: Bulk to Retail & Loose Materials)" } },
@@ -381,7 +382,6 @@ window.PORTFOLIO_DATA = {
         { src: "assets/projects/stock/05-tutup-kasir.jpg", caption: { id: "Tutup Kasir & Kontrol Anti-Fraud: Rekonsiliasi Blind Cash Count & Audit Log Read-Only", en: "Shift Closing & Anti-Fraud Control: Blind Cash Count Reconciliation & Read-Only Audit Log" } },
         { src: "assets/projects/stock/06-laporan-bot.jpg", caption: { id: "Pusat Laporan Keuangan, Export Excel (.xlsx) & Konfigurasi Bot Telegram Owner", en: "Financial Reports, Excel Export (.xlsx) & Telegram Owner Bot Configuration" } },
         { src: "assets/projects/stock/07-mobile-owner.jpg", caption: { id: "Tampilan Mobile Owner: Pantau Omzet, Stok Kritis, Piutang Overdue & Audit Log di HP", en: "Mobile Owner View: Monitor Revenue, Low Stock, Overdue Credit & Audit Logs on Phone" } },
-        { src: "assets/projects/stock/08-telegram-bot.jpg", caption: { id: "Bot Telegram Owner: Alert Instan Anti-Fraud Void Nota & Laporan Tutup Toko Otomatis", en: "Telegram Owner Bot: Instant Anti-Fraud Void Alerts & Automated Daily Closing Report" } },
       ],
       assetFolder: "assets/projects/stock/",
     },

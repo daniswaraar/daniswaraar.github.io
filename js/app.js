@@ -218,11 +218,18 @@
           `;
 
         return `
-          <article class="proj-card">
+          <article class="proj-card ${p.featured ? "is-unggulan" : ""}">
             <div class="proj-media">${media}</div>
             <div class="proj-body">
-              <span class="proj-cat">${esc(p.categoryLabel[state.lang])}</span>
-              <h3 class="proj-title">${esc(p.title[state.lang])}</h3>
+              <div class="proj-meta-bar">
+                <span class="proj-cat">${esc(p.categoryLabel[state.lang])}</span>
+                ${
+                  p.featured
+                    ? `<span class="unggulan-badge">${esc(lbl("featuredBadge"))}</span>`
+                    : ""
+                }
+              </div>
+              <h3 class="project-title proj-title">${esc(p.title[state.lang])}</h3>
               <p class="proj-desc">${esc(p.desc[state.lang])}</p>
               <div class="proj-foot">
                 <span class="proj-stack">${esc(p.tools)}</span>

@@ -1445,6 +1445,27 @@ button:not(:disabled),
   flex: 1;
 }
 
+.proj-card.is-unggulan {
+  border-color: var(--border-strong);
+}
+
+.proj-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.unggulan-badge {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--cta-bg);
+  color: var(--cta-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
 .proj-cat {
   font-size: 12px;
   font-weight: 600;

@@ -444,7 +444,7 @@ window.PORTFOLIO_DATA = {
 
   education: {
     title: { id: 'S.T. Teknik Perminyakan · UPN "Veteran" Yogyakarta', en: 'B.Eng. Petroleum Engineering · UPN "Veteran" Yogyakarta' },
-    sub: { id: "2019 - 2023 · IPK 3,36 / 4,00 · Akreditasi A", en: "2019 - 2023 · GPA 3.36 / 4.00 · Accreditation A" },
+    sub: { id: "2019 - 2023", en: "2019 - 2023" },
   },
 
   journeySkills: {

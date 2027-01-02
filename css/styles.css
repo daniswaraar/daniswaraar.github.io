@@ -2746,7 +2746,7 @@ body.no-scroll .fab-stack {
   right: 16px;
   bottom: calc(114px + env(safe-area-inset-bottom));
   z-index: 135;
-  width: min(370px, calc(100vw - 24px));
+  width: min(370px, calc(100vw - 32px));
   max-height: min(520px, 72vh);
   display: flex;
   flex-direction: column;

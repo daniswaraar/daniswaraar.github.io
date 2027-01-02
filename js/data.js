@@ -242,6 +242,43 @@ window.PORTFOLIO_DATA = {
       assetFolder: "assets/projects/kpr/",
     },
     {
+      id: "doctor-rodhy-clinic",
+      featured: false,
+      categories: ["business", "automation"],
+      categoryLabel: { id: "Sistem Klinik · 7 Layar", en: "Clinic System · 7 Screens" },
+      title: {
+        id: "Dr. Rodhy Clinic: Sistem Operasional Klinik End-to-End",
+        en: "Dr. Rodhy Clinic: End-to-End Clinic Operations System",
+      },
+      desc: {
+        id: "Sistem klinik terpadu (Desktop & Mobile): Dashboard omzet, Kasir POS + struk WA, auto-potong stok BOM, rekam medis, promo WA, hingga rekap komisi terapis.",
+        en: "Unified clinic platform (Desktop & Mobile): Revenue dashboard, POS + WhatsApp receipts, BOM stock auto-deduction, medical notes, WA promos, and therapist commissions.",
+      },
+      problem: {
+        id: "Pencatatan kasir, pemakaian bahan habis pakai (BOM), komisi terapis, dan follow-up pasien yang terpisah membuat omzet harian rawan selisih dan stok sering telat belanja.",
+        en: "Disconnected billing, consumables tracking, therapist commission logs, and patient follow-ups caused revenue discrepancies and late stock reorders.",
+      },
+      solution: {
+        id: "Merancang 6 modul terpadu + tampilan mobile owner: Ringkasan Operasional, Kasir POS (struk WA/thermal), Manajemen Stok & Resep BOM, Catatan Medis Dokter, Database Pasien & Promo WA 1-klik, dan Rekap Komisi Terapis otomatis.",
+        en: "Designed 6 unified modules + mobile owner view: Executive Dashboard, POS (WA/thermal receipts), BOM Stock Auto-Deduct, Doctor Medical Notes, 1-Click WA Patient Promos, and automated Therapist Commission Recaps.",
+      },
+      tools: "POS & Billing · BOM Stock Auto-Deduct · WhatsApp Promo · Therapist Commission · Mobile View",
+      impact: {
+        id: "Transaksi kasir langsung memotong stok bahan & menghitung komisi terapis otomatis dalam satu pintu, lengkap dengan ekspor Excel untuk pembukuan owner.",
+        en: "Every cashier checkout automatically deducts BOM stock and logs therapist commissions in one unified workflow, with 1-click Excel reporting.",
+      },
+      images: [
+        { src: "assets/projects/clinic/01-dashboard.jpg", caption: { id: "Dashboard Ringkasan Operasional: Omzet Harian/Bulanan, Transaksi & Komisi", en: "Operational Summary Dashboard: Daily/Monthly Revenue, Transactions & Commissions" } },
+        { src: "assets/projects/clinic/02-kasir-pos.jpg", caption: { id: "Kasir (POS) dengan Struk WhatsApp/Thermal & Auto-Potong Stok + Komisi", en: "Point of Sale (POS) with WhatsApp/Thermal Receipt & Auto Stock/Commission" } },
+        { src: "assets/projects/clinic/03-stok-bom.jpg", caption: { id: "Manajemen Stok & Resep Bahan per Layanan (BOM Auto-Deduct)", en: "Inventory & Service Bill of Materials (BOM Auto-Deduct)" } },
+        { src: "assets/projects/clinic/04-rekam-medis.jpg", caption: { id: "Catatan Medis Singkat Dokter Umum & Kirim Resep Langsung ke Kasir", en: "Doctor Medical Notes & Direct Prescription Handoff to Cashier" } },
+        { src: "assets/projects/clinic/05-promo-wa.jpg", caption: { id: "Database Pasien & Promosi WhatsApp 1-Klik per Segmen Repeat Order", en: "Patient Database & 1-Click Segmented WhatsApp Promotions" } },
+        { src: "assets/projects/clinic/06-komisi-terapis.jpg", caption: { id: "Rekap Komisi Terapis Otomatis per Tindakan & Export Excel", en: "Automated Therapist Commission Recap & Excel Export" } },
+        { src: "assets/projects/clinic/07-mobile-view.jpg", caption: { id: "Tampilan Mobile Owner: Pantau Omzet, Stok Menipis & Komisi dari HP", en: "Mobile Owner View: Monitor Revenue, Low Stock & Commissions on Phone" } },
+      ],
+      assetFolder: "assets/projects/clinic/",
+    },
+    {
       id: "phr-contract-monitoring",
       featured: false,
       categories: ["oilgas", "automation"],
@@ -298,35 +335,6 @@ window.PORTFOLIO_DATA = {
       },
       images: [],
       assetFolder: "assets/projects/tender/",
-    },
-    {
-      id: "doctor-rodhy-clinic",
-      featured: false,
-      categories: ["business"],
-      categoryLabel: { id: "Sistem Klinik", en: "Clinic System" },
-      title: {
-        id: "Doctor Rodhy Clinic: Sistem Kasir sampai Stock",
-        en: "Doctor Rodhy Clinic: End-to-End POS & Stock",
-      },
-      desc: {
-        id: "Sistem operasional klinik satu pintu mulai dari transaksi kasir, tindakan, hingga pemotongan stok obat otomatis.",
-        en: "Unified daily clinic operations connecting front-desk cashier billing directly to automatic pharmacy stock deduction.",
-      },
-      problem: {
-        id: "Catatan kasir dan stok obat yang terpisah menyulitkan rekonsiliasi omzet harian dan kontrol obat menipis.",
-        en: "Separate cashier and medicine logs made daily revenue reconciliation and low-stock monitoring error-prone.",
-      },
-      solution: {
-        id: "Membangun sistem kasir-inventaris terintegrasi yang langsung memotong stok tiap transaksi & merekap laporan kas harian.",
-        en: "Built an integrated POS-inventory platform automatically deducting stock per invoice with daily financial recaps.",
-      },
-      tools: "POS & Billing · Inventory Stock Deduction · Daily Cashflow",
-      impact: {
-        id: "Selisih stok berkurang drastis dan keputusan pengadaan obat menjadi jauh lebih cepat.",
-        en: "Significantly reduced stock discrepancies and accelerated medicine restocking decisions.",
-      },
-      images: [],
-      assetFolder: "assets/projects/clinic/",
     },
     {
       id: "building-material-stock",

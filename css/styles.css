@@ -2152,7 +2152,7 @@ button:not(:disabled),
 
 .modal-thumbs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
   gap: 8px;
   margin-top: 10px;
 }

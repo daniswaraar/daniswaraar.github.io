@@ -4,7 +4,7 @@
 
 window.PORTFOLIO_DATA = {
   // Paste Google Apps Script Web App URL (/exec) di sini agar Tanya AI terhubung ke Gemini API
-  aiProxyUrl: "",
+  aiProxyUrl: "https://script.google.com/macros/s/AKfycbwqftYPtyKtkwoLhWpHNbFV3lCFVwIYrrlKBi9MDFO11oy4fBKbwehw5OoTmVd8BvbI/exec",
 
   assets: {
     portraitCutout: "assets/portrait/daniswara-hero-cutout.webp",

@@ -352,7 +352,7 @@
               } aria-label="${esc(r.name[state.lang])}">
                 <img src="${esc(r.img)}" alt="${
                 isClone ? "" : esc(r.name[state.lang])
-              }" width="480" height="330" loading="lazy" />
+              }" width="480" height="330" decoding="async" />
               </button>`
             : `<div class="cert-thumb-placeholder">
                 <strong>${esc(r.tag)}</strong>
@@ -396,10 +396,78 @@
           <div class="cert-marquee-group" aria-hidden="true">${cloneHtml}</div>
         </div>
       `;
+      startCertMarquee();
     } else {
+      stopCertMarquee();
       certsBody.innerHTML = filtered.map((r) => buildCard(r, false)).join("");
       certsBody.scrollLeft = 0;
     }
+  }
+
+  let certMarqueeRaf = null;
+  let certMarqueePaused = false;
+  let certMarqueeLastTs = 0;
+  let certMarqueePos = 0;
+
+  function stopCertMarquee() {
+    if (certMarqueeRaf) {
+      cancelAnimationFrame(certMarqueeRaf);
+      certMarqueeRaf = null;
+    }
+  }
+
+  function startCertMarquee() {
+    stopCertMarquee();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    certMarqueePos = 0;
+    certMarqueeLastTs = 0;
+    certsBody.scrollLeft = 0;
+
+    function tick(ts) {
+      if (!certsBody.classList.contains("is-auto")) {
+        certMarqueeRaf = null;
+        return;
+      }
+      if (!certMarqueeLastTs) certMarqueeLastTs = ts;
+      const dt = Math.min((ts - certMarqueeLastTs) / 1000, 0.05);
+      certMarqueeLastTs = ts;
+
+      if (!certMarqueePaused) {
+        const firstGroup = certsBody.querySelector(".cert-marquee-group");
+        const loopW = firstGroup ? firstGroup.offsetWidth : 0;
+        if (loopW > 0) {
+          certMarqueePos += 44 * dt;
+          if (certMarqueePos >= loopW) certMarqueePos -= loopW;
+          certsBody.scrollLeft = certMarqueePos;
+        }
+      }
+      certMarqueeRaf = requestAnimationFrame(tick);
+    }
+
+    certMarqueeRaf = requestAnimationFrame(tick);
+  }
+
+  if (certsBody) {
+    certsBody.addEventListener("pointerenter", () => {
+      certMarqueePaused = true;
+    });
+    certsBody.addEventListener("pointerleave", () => {
+      certMarqueePaused = false;
+    });
+    certsBody.addEventListener(
+      "touchstart",
+      () => {
+        certMarqueePaused = true;
+      },
+      { passive: true }
+    );
+    certsBody.addEventListener(
+      "touchend",
+      () => {
+        certMarqueePaused = false;
+      },
+      { passive: true }
+    );
   }
 
   function renderGallery() {

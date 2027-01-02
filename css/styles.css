@@ -1684,9 +1684,10 @@ button:not(:disabled),
 }
 
 .cert-carousel-track.is-auto {
-  display: block;
-  overflow: hidden;
+  display: flex;
+  overflow-x: hidden;
   scroll-snap-type: none;
+  scroll-behavior: auto;
   padding: 16px 0 10px;
 }
 
@@ -1694,33 +1695,13 @@ button:not(:disabled),
   display: flex;
   flex-shrink: 0;
   width: max-content;
-  animation: cert-marquee-rtl 38s linear infinite;
-}
-
-.cert-carousel-track.is-auto:hover .cert-marquee-track,
-.cert-carousel-track.is-auto:focus-within .cert-marquee-track {
-  animation-play-state: paused;
 }
 
 .cert-marquee-group {
   display: flex;
+  flex-shrink: 0;
   gap: 14px;
   padding-right: 14px;
-}
-
-@keyframes cert-marquee-rtl {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cert-marquee-track {
-    animation: none;
-  }
 }
 
 .cert-carousel-track::-webkit-scrollbar {

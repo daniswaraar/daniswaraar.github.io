@@ -749,7 +749,7 @@
     );
   }
 
-  // Smooth scroll-reveal observer
+  // Smooth scroll-reveal observer (fast trigger, zero blank-section flash)
   const sections = document.querySelectorAll(".section, .showcase-band");
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     sections.forEach((sec) => sec.classList.add("reveal"));
@@ -762,7 +762,7 @@
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.01, rootMargin: "0px 0px 140px 0px" }
     );
     sections.forEach((sec) => io.observe(sec));
   }

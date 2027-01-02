@@ -829,6 +829,11 @@ button:not(:disabled),
   font-size: 12px;
 }
 
+.about-card,
+.about-photo-tall {
+  min-width: 0;
+}
+
 .about-card {
   display: flex;
   flex-direction: column;
@@ -1125,6 +1130,7 @@ button:not(:disabled),
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 18%;
 }
 
 .gallery-tile-cap {
@@ -1132,8 +1138,8 @@ button:not(:disabled),
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 22px 14px 12px;
-  background: linear-gradient(180deg, transparent, rgba(7, 9, 13, 0.86));
+  padding: 28px 14px 12px;
+  background: linear-gradient(180deg, transparent 0%, rgba(7, 9, 13, 0.82) 55%, rgba(7, 9, 13, 0.96) 100%);
   color: #f4f6f9;
   font-size: 12.5px;
   font-weight: 600;
@@ -1982,12 +1988,18 @@ button:not(:disabled),
 }
 
 .footer-brand,
-.footer-status,
 .footer-right {
   display: inline-flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+.footer-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
 }
 
 .back-top {
@@ -2201,12 +2213,13 @@ button:not(:disabled),
   }
 
   .hero {
-    padding-top: 88px;
+    padding: 84px 0 36px;
   }
 
   .hero-stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     text-align: left;
+    gap: 18px;
   }
 
   .hero-center {
@@ -2214,20 +2227,27 @@ button:not(:disabled),
   }
 
   .portrait-stage {
-    width: min(340px, 86%);
+    width: min(260px, 74vw);
   }
 
   .hero-left,
   .hero-right {
-    padding-bottom: 24px;
+    align-self: stretch;
+    padding-bottom: 0;
   }
 
   .hero-right {
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 14px;
   }
 
   .focus-pills {
     justify-content: flex-start;
+    max-width: 100%;
+  }
+
+  .tilted-cards {
+    max-width: 100%;
   }
 
   .about-grid,
@@ -2235,7 +2255,7 @@ button:not(:disabled),
   .showcase-inner,
   .journey-grid,
   .contact-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .showcase-wall {
@@ -2283,7 +2303,20 @@ button:not(:disabled),
   .gallery-grid,
   .year-group,
   .case-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .showcase-wall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .wall-col.col-c {
+    display: none;
+  }
+
+  .cert-slide {
+    flex: 0 0 260px;
   }
 
   .about-impact-strip .impact-row {
@@ -2294,7 +2327,7 @@ button:not(:disabled),
   }
 
   .about-photo-tall {
-    min-height: 380px;
+    min-height: 360px;
     aspect-ratio: 3 / 4;
   }
 
@@ -2304,7 +2337,7 @@ button:not(:disabled),
   }
 
   .tilted-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .tilt-left,

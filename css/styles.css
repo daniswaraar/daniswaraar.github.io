@@ -1684,6 +1684,7 @@ button:not(:disabled),
 }
 
 .cert-carousel-track.is-auto {
+  display: block;
   overflow: hidden;
   scroll-snap-type: none;
   padding: 16px 0 10px;
@@ -1693,7 +1694,9 @@ button:not(:disabled),
 
 .cert-marquee-track {
   display: flex;
+  flex-shrink: 0;
   width: max-content;
+  will-change: transform;
   animation: cert-marquee-ltr 40s linear infinite;
 }
 
@@ -2546,10 +2549,25 @@ button:not(:disabled),
     gap: 10px;
   }
 
-  .gallery-grid,
   .year-group,
   .case-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gallery-tile {
+    border-radius: 14px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .gallery-tile figcaption {
+    font-size: 11px;
+    line-height: 1.25;
+    padding: 20px 10px 8px;
   }
 
   .mobile-swipe-hint {

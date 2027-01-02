@@ -129,9 +129,9 @@ button:not(:disabled),
 
 .container {
   width: 100%;
-  max-width: 1520px;
+  max-width: none;
   margin: 0 auto;
-  padding-inline: clamp(20px, 3.5vw, 72px);
+  padding-inline: clamp(20px, 4vw, 72px);
 }
 
 /* ==========================================================================
@@ -787,6 +787,11 @@ button:not(:disabled),
   align-items: stretch;
 }
 
+.about-card {
+  display: flex;
+  flex-direction: column;
+}
+
 .about-card,
 .impact-card {
   padding: 36px;
@@ -867,14 +872,12 @@ button:not(:disabled),
 }
 
 .client-logos-bar {
-  margin-top: 24px;
-  padding-top: 20px;
+  margin-top: auto;
+  padding-top: 24px;
   border-top: 1px solid var(--border);
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .client-logos-label {
@@ -882,30 +885,69 @@ button:not(:disabled),
   font-weight: 600;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
 }
 
-.client-logos-list {
+.client-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+.client-marquee-track {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  width: max-content;
+  animation: client-marquee-ltr 22s linear infinite;
 }
 
-.client-logo-chip {
-  display: inline-flex;
+.client-marquee:hover .client-marquee-track {
+  animation-play-state: paused;
+}
+
+.client-marquee-group {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  height: 44px;
-  padding: 6px 14px;
-  border-radius: 12px;
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.client-logo-card {
+  flex: 0 0 auto;
+  width: 240px;
+  height: 124px;
+  padding: 18px 24px;
+  border-radius: 18px;
   background: #ffffff;
   border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
 }
 
-.client-logo-chip img {
-  height: 30px;
+.client-logo-card img {
+  max-width: 100%;
+  max-height: 82px;
   width: auto;
+  height: auto;
   object-fit: contain;
+}
+
+@keyframes client-marquee-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee-track {
+    animation: none;
+  }
 }
 
 /* Mockup In Progress Slot (clean architectural wireframe, zero fake AI images) */

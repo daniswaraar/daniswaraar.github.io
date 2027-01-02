@@ -1685,23 +1685,16 @@ button:not(:disabled),
 
 .cert-carousel-track.is-auto {
   display: flex;
-  overflow-x: hidden;
+  gap: 14px;
+  overflow-x: auto;
   scroll-snap-type: none;
   scroll-behavior: auto;
   padding: 16px 0 10px;
+  scrollbar-width: none;
 }
 
-.cert-marquee-track {
-  display: flex;
-  flex-shrink: 0;
-  width: max-content;
-}
-
-.cert-marquee-group {
-  display: flex;
-  flex-shrink: 0;
-  gap: 14px;
-  padding-right: 14px;
+.cert-carousel-track.is-auto::-webkit-scrollbar {
+  display: none;
 }
 
 .cert-carousel-track::-webkit-scrollbar {

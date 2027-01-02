@@ -390,12 +390,7 @@
     if (isAuto) {
       const groupHtml = filtered.map((r) => buildCard(r, false)).join("");
       const cloneHtml = filtered.map((r) => buildCard(r, true)).join("");
-      certsBody.innerHTML = `
-        <div class="cert-marquee-track">
-          <div class="cert-marquee-group">${groupHtml}</div>
-          <div class="cert-marquee-group" aria-hidden="true">${cloneHtml}</div>
-        </div>
-      `;
+      certsBody.innerHTML = groupHtml + cloneHtml;
       startCertMarquee();
     } else {
       stopCertMarquee();
@@ -407,7 +402,6 @@
   let certMarqueeRaf = null;
   let certMarqueePaused = false;
   let certMarqueeLastTs = 0;
-  let certMarqueePos = 0;
 
   function stopCertMarquee() {
     if (certMarqueeRaf) {
@@ -419,7 +413,6 @@
   function startCertMarquee() {
     stopCertMarquee();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    certMarqueePos = 0;
     certMarqueeLastTs = 0;
     certsBody.scrollLeft = 0;
 
@@ -433,12 +426,11 @@
       certMarqueeLastTs = ts;
 
       if (!certMarqueePaused) {
-        const firstGroup = certsBody.querySelector(".cert-marquee-group");
-        const loopW = firstGroup ? firstGroup.offsetWidth : 0;
-        if (loopW > 0) {
-          certMarqueePos += 44 * dt;
-          if (certMarqueePos >= loopW) certMarqueePos -= loopW;
-          certsBody.scrollLeft = certMarqueePos;
+        const halfW = certsBody.scrollWidth / 2;
+        if (halfW > 0) {
+          let next = certsBody.scrollLeft + 44 * dt;
+          if (next >= halfW) next -= halfW;
+          certsBody.scrollLeft = next;
         }
       }
       certMarqueeRaf = requestAnimationFrame(tick);

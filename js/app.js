@@ -40,6 +40,7 @@
   const projectsGrid = document.getElementById("projects-grid");
   const certFilters = document.getElementById("cert-filters");
   const certsBody = document.getElementById("certs-body");
+  const galleryGrid = document.getElementById("gallery-grid");
   const timelineList = document.getElementById("timeline-list");
   const eduCard = document.getElementById("edu-card");
 
@@ -201,10 +202,16 @@
         const media = cover
           ? `<img src="${esc(cover.src)}" alt="${esc(p.title[state.lang])}" width="1280" height="800" loading="lazy" />`
           : `
-            <div class="proj-placeholder">
-              <div class="ph-top"><span>${esc(p.categoryLabel[state.lang])}</span><span>16:10</span></div>
-              <div class="ph-mid">${esc(lbl("slot"))}</div>
-              <div class="ph-path">${esc(p.assetFolder)}</div>
+            <div class="inprogress-slot">
+              <div class="ip-head">
+                <span class="ip-pill">${esc(lbl("slot"))}</span>
+                <span class="ip-ratio">16:10</span>
+              </div>
+              <div class="ip-center">
+                <p class="ip-title">${esc(p.categoryLabel[state.lang])}</p>
+                <p class="ip-sub">${esc(lbl("slotSub"))}</p>
+              </div>
+              <div class="ip-path">${esc(p.assetFolder)}</div>
             </div>
           `;
 
@@ -260,7 +267,18 @@
                     <h4 class="cert-title">${esc(r.name[state.lang])}</h4>
                     <p class="cert-meta">${esc(r.meta)}</p>
                   </div>
-                  <span class="cert-tag">${esc(r.tag)}</span>
+                  <div class="cert-actions">
+                    <span class="cert-tag">${esc(r.tag)}</span>
+                    ${
+                      r.img
+                        ? `<button type="button" class="cert-view-btn" data-open-img="${esc(
+                            r.img
+                          )}" data-open-cap="${esc(r.name[state.lang])}">${esc(
+                            lbl("viewCert")
+                          )}</button>`
+                        : ""
+                    }
+                  </div>
                 </article>
               `
                 )
@@ -269,6 +287,22 @@
           </div>
         `;
       })
+      .join("");
+  }
+
+  function renderGallery() {
+    if (!galleryGrid || !DATA.gallery) return;
+    galleryGrid.innerHTML = DATA.gallery
+      .map(
+        (g) => `
+        <button type="button" class="gallery-tile" data-open-img="${esc(g.src)}" data-open-cap="${esc(
+          g.cap[state.lang]
+        )}" aria-label="${esc(g.cap[state.lang])}">
+          <img src="${esc(g.src)}" alt="${esc(g.cap[state.lang])}" width="640" height="480" loading="lazy" />
+          <span class="gallery-tile-cap">${esc(g.cap[state.lang])}</span>
+        </button>
+      `
+      )
       .join("");
   }
 
@@ -326,10 +360,16 @@
     } else {
       modalGallery.innerHTML = `
         <div class="modal-stage">
-          <div class="proj-placeholder">
-            <div class="ph-top"><span>${esc(p.categoryLabel[state.lang])}</span><span>16:10</span></div>
-            <div class="ph-mid">${esc(lbl("slot"))}</div>
-            <div class="ph-path">${esc(p.assetFolder)}</div>
+          <div class="inprogress-slot">
+            <div class="ip-head">
+              <span class="ip-pill">${esc(lbl("slot"))}</span>
+              <span class="ip-ratio">16:10</span>
+            </div>
+            <div class="ip-center">
+              <p class="ip-title">${esc(p.title[state.lang])}</p>
+              <p class="ip-sub">${esc(lbl("slotSub"))}</p>
+            </div>
+            <div class="ip-path">${esc(p.assetFolder)}</div>
           </div>
         </div>
       `;
@@ -377,10 +417,25 @@
     document.getElementById("lightbox-close").focus();
   }
 
+  function openDirectLightbox(src, cap) {
+    state.lastFocused = document.activeElement;
+    lightboxImg.src = src;
+    lightboxImg.alt = cap;
+    lightboxCap.textContent = cap;
+    lightbox.hidden = false;
+    document.body.classList.add("no-scroll");
+    document.getElementById("lightbox-close").focus();
+  }
+
   function closeLightbox() {
     lightbox.hidden = true;
     lightboxImg.src = "";
-    if (!modal.hidden) modalPanel.focus();
+    if (!modal.hidden) {
+      modalPanel.focus();
+    } else {
+      if (mobileDrawer.hidden) document.body.classList.remove("no-scroll");
+      if (state.lastFocused && typeof state.lastFocused.focus === "function") state.lastFocused.focus();
+    }
   }
 
   function openDrawer() {
@@ -403,12 +458,13 @@
     renderSpotlight();
     renderProjects();
     renderCerts();
+    renderGallery();
     renderExperience();
     if (state.modalProjectId) renderModal();
   }
 
   // Scroll progress bar & active nav pill
-  const sectionIds = ["home", "about", "skills", "projects", "certifications", "experience"];
+  const sectionIds = ["home", "about", "skills", "projects", "certifications", "gallery", "experience"];
   function onScroll() {
     const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
     const pct = Math.min(Math.max((window.scrollY / max) * 100, 0), 100);
@@ -509,6 +565,14 @@
 
     if (t.closest("[data-open-lightbox]")) {
       openLightbox();
+      return;
+    }
+    const directImg = t.closest("[data-open-img]");
+    if (directImg) {
+      openDirectLightbox(
+        directImg.getAttribute("data-open-img"),
+        directImg.getAttribute("data-open-cap") || ""
+      );
       return;
     }
     if (t.closest("[data-close-lightbox]")) {
@@ -671,9 +735,24 @@
     sections.forEach((sec) => io.observe(sec));
   }
 
-  if (DATA.assets && DATA.assets.portrait) {
-    const img = document.getElementById("hero-figure-img");
-    if (img) img.src = DATA.assets.portrait;
+  // Adika-style Hero Figure Toggle (Real Cutout Portrait <-> 3D Obsidian Bust)
+  const swapBtn = document.getElementById("figure-swap-btn");
+  const figureImg = document.getElementById("hero-figure-img");
+  let showing3d = false;
+  if (swapBtn && figureImg && DATA.assets) {
+    swapBtn.addEventListener("click", () => {
+      showing3d = !showing3d;
+      swapBtn.setAttribute("aria-pressed", String(showing3d));
+      if (showing3d) {
+        figureImg.src = DATA.assets.figure3d;
+        figureImg.className = "hero-figure-3d";
+        figureImg.alt = "3D Obsidian Chrome Centerpiece";
+      } else {
+        figureImg.src = DATA.assets.portraitCutout;
+        figureImg.className = "hero-figure-cutout";
+        figureImg.alt = "Daniswara Al Ghaniy Rodhy";
+      }
+    });
   }
 
   renderAll();

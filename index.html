@@ -28,6 +28,7 @@
         <a href="#skills" class="nav-link" data-nav="skills" data-i18n="nav.skills">Keahlian</a>
         <a href="#projects" class="nav-link" data-nav="projects" data-i18n="nav.projects">Proyek</a>
         <a href="#certifications" class="nav-link" data-nav="certifications" data-i18n="nav.certs">Sertifikasi</a>
+        <a href="#gallery" class="nav-link" data-nav="gallery" data-i18n="nav.gallery">Galeri</a>
         <a href="#experience" class="nav-link" data-nav="experience" data-i18n="nav.experience">Karir</a>
       </nav>
 
@@ -76,6 +77,7 @@
         <a href="#skills" data-close-drawer data-i18n="nav.skills">Keahlian</a>
         <a href="#projects" data-close-drawer data-i18n="nav.projects">Proyek</a>
         <a href="#certifications" data-close-drawer data-i18n="nav.certs">Sertifikasi</a>
+        <a href="#gallery" data-close-drawer data-i18n="nav.gallery">Galeri</a>
         <a href="#experience" data-close-drawer data-i18n="nav.experience">Karir</a>
       </div>
       <a href="#contact" data-close-drawer class="pill-btn pill-primary pill-block" data-i18n="nav.contact">Hubungi saya</a>
@@ -86,6 +88,7 @@
     <!-- 1. HERO (Adika Ananda composition: diagonal light rays + orbital arcs + watermark + center portrait + tilted highlight cards) -->
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="hero-bg" aria-hidden="true">
+        <img src="assets/portrait/bg-satin.jpg" alt="" class="hero-satin-bg" width="1600" height="900" fetchpriority="high" />
         <div class="light-ray ray-1"></div>
         <div class="light-ray ray-2"></div>
         <svg class="orbital-arcs" viewBox="0 0 900 900" fill="none">
@@ -120,18 +123,31 @@
           </div>
         </div>
 
-        <!-- Centerpiece 3D Glossy Figure (with Adika-style figure/portrait toggle) -->
+        <!-- Centerpiece Real Cutout Portrait + Adika-style Toggle to 3D Figure -->
         <div class="hero-center">
           <div class="portrait-stage" id="hero-3d-stage">
             <img
               id="hero-figure-img"
-              src="assets/portrait/hero-3d-figure.jpg"
-              alt="3D Obsidian Chrome Centerpiece"
-              class="hero-figure-3d"
+              src="assets/portrait/daniswara-hero-cutout.webp"
+              alt="Daniswara Al Ghaniy Rodhy"
+              class="hero-figure-cutout"
               width="680"
               height="850"
               fetchpriority="high"
             />
+            <button
+              type="button"
+              class="figure-swap-btn"
+              id="figure-swap-btn"
+              aria-pressed="false"
+              aria-label="Tukar antara foto portrait dan figur 3D"
+              title="Tukar Foto / 3D"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <rect x="4" y="8" width="16" height="11" rx="3"></rect>
+                <path d="M9 13h.01M15 13h.01M12 4v4"></path>
+              </svg>
+            </button>
           </div>
         </div>
 
@@ -172,11 +188,27 @@
           </p>
           <hr class="card-divider" />
           <dl class="about-meta" id="about-meta"></dl>
+          <div class="client-logos-bar">
+            <span class="client-logos-label" data-i18n="about.clientsLabel">Pengalaman &amp; Klien</span>
+            <div class="client-logos-list">
+              <span class="client-logo-chip">
+                <img src="assets/clients/phr-logo.jpg" alt="PT Pertamina Hulu Rokan" width="120" height="44" loading="lazy" />
+              </span>
+              <span class="client-logo-chip">
+                <img src="assets/clients/rodhy-clinic-logo.jpg" alt="Dr. Rodhy Clinic" width="120" height="44" loading="lazy" />
+              </span>
+            </div>
+          </div>
         </div>
 
-        <div class="impact-card" aria-label="Rekam jejak terverifikasi">
-          <p class="impact-kicker" data-i18n="about.impactKicker">Rekam Jejak Terverifikasi</p>
-          <dl class="impact-list" id="impact-list"></dl>
+        <div class="about-right-stack">
+          <div class="about-photo-card">
+            <img src="assets/portrait/daniswara-about.jpg" alt="Daniswara Al Ghaniy Rodhy di lapangan Pertamina" width="619" height="1100" loading="lazy" />
+          </div>
+          <div class="impact-card" aria-label="Rekam jejak terverifikasi">
+            <p class="impact-kicker" data-i18n="about.impactKicker">Rekam Jejak Terverifikasi</p>
+            <dl class="impact-list" id="impact-list"></dl>
+          </div>
         </div>
       </div>
     </section>
@@ -224,15 +256,15 @@
         <div class="showcase-wall" aria-hidden="true">
           <div class="wall-col col-a">
             <img src="assets/projects/kpr/01-executive-overview.jpg" alt="" loading="lazy" width="640" height="400" />
-            <img src="assets/projects/phr/01-dashboard.jpg" alt="" loading="lazy" width="640" height="400" />
+            <img src="assets/projects/kpr/03-cashflow-retensi.jpg" alt="" loading="lazy" width="640" height="400" />
           </div>
           <div class="wall-col col-b">
-            <img src="assets/projects/tender/01-tender-dashboard.jpg" alt="" loading="lazy" width="640" height="400" />
             <img src="assets/projects/kpr/02-rab-approval.jpg" alt="" loading="lazy" width="640" height="400" />
+            <img src="assets/projects/kpr/04-legalitas-vendor.jpg" alt="" loading="lazy" width="640" height="400" />
           </div>
           <div class="wall-col col-c">
-            <img src="assets/projects/clinic/01-pos-stock.jpg" alt="" loading="lazy" width="640" height="400" />
-            <img src="assets/projects/stock/01-stock-control.jpg" alt="" loading="lazy" width="640" height="400" />
+            <img src="assets/projects/kpr/01-executive-overview.jpg" alt="" loading="lazy" width="640" height="400" />
+            <img src="assets/projects/kpr/02-rab-approval.jpg" alt="" loading="lazy" width="640" height="400" />
           </div>
         </div>
       </div>
@@ -253,6 +285,17 @@
           </div>
           <div class="results-body" id="certs-body"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- 5B. GALLERY ("Behind the Work" — Adika Ananda tilted photo showcase) -->
+    <section class="section section-gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="gallery-head">
+          <h2 id="gallery-title" class="gradient-heading" data-i18n="gallery.title">Di balik layar</h2>
+          <p class="gallery-sub" data-i18n="gallery.sub">Rig pengeboran, presentasi, FGD, dan dokumentasi lapangan.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid"></div>
       </div>
     </section>
 

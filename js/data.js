@@ -4,7 +4,8 @@
 
 window.PORTFOLIO_DATA = {
   assets: {
-    portrait: "", // Set to "assets/portrait/daniswara-portrait.png" once ready
+    portraitCutout: "assets/portrait/daniswara-hero-cutout.webp",
+    figure3d: "assets/portrait/hero-3d-figure.jpg",
   },
 
   ui: {
@@ -15,6 +16,7 @@ window.PORTFOLIO_DATA = {
       "nav.skills": "Keahlian",
       "nav.projects": "Proyek",
       "nav.certs": "Sertifikasi",
+      "nav.gallery": "Galeri",
       "nav.experience": "Karir",
       "nav.contact": "Hubungi saya",
       "hero.status": "Tersedia untuk proyek & kolaborasi",
@@ -31,6 +33,9 @@ window.PORTFOLIO_DATA = {
       "about.copy":
         "Berangkat dari dunia hulu migas yang menuntut ketepatan jadwal, regulasi PTK-007, dan kontrol biaya ketat, saya membangun dashboard keuangan, monitoring kontrak, kontrol stok, dan otomasi kerja yang langsung dipakai tim operasional setiap hari.",
       "about.impactKicker": "Rekam Jejak Terverifikasi",
+      "about.clientsLabel": "Pengalaman & Klien",
+      "gallery.title": "Di balik layar",
+      "gallery.sub": "Rig pengeboran, presentasi, FGD, dan dokumentasi lapangan.",
       "skills.title": "Keahlian",
       "skills.sub": "Engineering, Sistem & Otomasi",
       "projects.title": "Proyek",
@@ -63,7 +68,9 @@ window.PORTFOLIO_DATA = {
         impact: "Dampak",
         openCase: "Buka studi kasus",
         zoom: "Perbesar",
-        slot: "Slot Screenshot Mockup (16:10)",
+        slot: "Mockup In Progress",
+        slotSub: "Tampilan UI sedang disiapkan · Klik studi kasus untuk detail lengkap",
+        viewCert: "Lihat Sertifikat",
         sentOk: "Membuka WhatsApp dengan pesan Anda...",
       },
     },
@@ -74,6 +81,7 @@ window.PORTFOLIO_DATA = {
       "nav.skills": "Skills",
       "nav.projects": "Projects",
       "nav.certs": "Certifications",
+      "nav.gallery": "Gallery",
       "nav.experience": "Experience",
       "nav.contact": "Contact me",
       "hero.status": "Available for projects & opportunities",
@@ -90,6 +98,9 @@ window.PORTFOLIO_DATA = {
       "about.copy":
         "Coming from upstream oil & gas where PTK-007 compliance, schedules, and cost control are critical, I build financial dashboards, contract monitors, stock control systems, and workflow automations that teams actually use every day.",
       "about.impactKicker": "Verified Track Record",
+      "about.clientsLabel": "Experience & Clients",
+      "gallery.title": "Behind the work",
+      "gallery.sub": "Drilling rigs, executive presentations, FGDs, and field moments.",
       "skills.title": "Skills",
       "skills.sub": "Engineering, Systems & Automation",
       "projects.title": "Projects",
@@ -122,7 +133,9 @@ window.PORTFOLIO_DATA = {
         impact: "Impact",
         openCase: "Open case study",
         zoom: "Zoom",
-        slot: "Mockup Screenshot Slot (16:10)",
+        slot: "Mockup In Progress",
+        slotSub: "UI visuals currently in progress · Open case study for full breakdown",
+        viewCert: "Certificate",
         sentOk: "Opening WhatsApp with your message...",
       },
     },
@@ -240,10 +253,8 @@ window.PORTFOLIO_DATA = {
         id: "Hemat ~Rp 1,3 Miliar/tahun biaya software vendor & risiko kontrak telat turun menjadi <5%.",
         en: "~IDR 1.3B/year vendor software cost avoidance & late contract risk reduced to <5%.",
       },
-      images: [
-        { src: "assets/projects/phr/01-dashboard.jpg", caption: { id: "Dashboard Contract & Mitigation Monitoring PTK-007 (Regional 1, Zona Rokan, Zona 1 & 4)", en: "Contract & Mitigation Monitoring Dashboard PTK-007 (Regional 1, Zona Rokan, Zona 1 & 4)" } },
-      ],
-      assetFolder: "assets/projects/phr/01-dashboard.jpg",
+      images: [],
+      assetFolder: "assets/projects/phr/",
     },
     {
       id: "pdsi-tender-automation",
@@ -271,10 +282,8 @@ window.PORTFOLIO_DATA = {
         id: "Menjaga kepatuhan submit 100% tepat waktu dan mempercepat verifikasi kesiapan lintas divisi.",
         en: "Supports 100% on-time bid compliance and faster cross-divisional readiness checks.",
       },
-      images: [
-        { src: "assets/projects/tender/01-tender-dashboard.jpg", caption: { id: "Tender Pipeline Dashboard & Otomasi Bot Telegram (Checklist & Generate Dokumen)", en: "Tender Pipeline Dashboard & Telegram Bot Automation (Checklist & Doc Generation)" } },
-      ],
-      assetFolder: "assets/projects/tender/01-tender-dashboard.jpg",
+      images: [],
+      assetFolder: "assets/projects/tender/",
     },
     {
       id: "doctor-rodhy-clinic",
@@ -302,10 +311,8 @@ window.PORTFOLIO_DATA = {
         id: "Selisih stok berkurang drastis dan keputusan pengadaan obat menjadi jauh lebih cepat.",
         en: "Significantly reduced stock discrepancies and accelerated medicine restocking decisions.",
       },
-      images: [
-        { src: "assets/projects/clinic/01-pos-stock.jpg", caption: { id: "Kasir Pasien & Pemotongan Stok Obat Otomatis (Doctor Rodhy Clinic)", en: "Patient Checkout POS & Automatic Pharmacy Stock Deduction (Doctor Rodhy Clinic)" } },
-      ],
-      assetFolder: "assets/projects/clinic/01-pos-stock.jpg",
+      images: [],
+      assetFolder: "assets/projects/clinic/",
     },
     {
       id: "building-material-stock",
@@ -333,10 +340,8 @@ window.PORTFOLIO_DATA = {
         id: "Mencegah kehabisan material laris dan memberi pemilik visibilitas gudang dalam satu layar.",
         en: "Prevents stockouts on core materials and gives owners single-screen warehouse visibility.",
       },
-      images: [
-        { src: "assets/projects/stock/01-stock-control.jpg", caption: { id: "Stock Control Multi-Satuan & Reorder Point Alert (Toko Bangunan)", en: "Multi-UOM Stock Control & Reorder Point Alerts (Building Material Store)" } },
-      ],
-      assetFolder: "assets/projects/stock/01-stock-control.jpg",
+      images: [],
+      assetFolder: "assets/projects/stock/",
     },
   ],
 
@@ -348,14 +353,23 @@ window.PORTFOLIO_DATA = {
   ],
 
   certifications: [
-    { year: "2026", cat: "procurement", tag: "PTK-007", name: { id: "Tersertifikasi Pengadaan Barang dan Jasa PTK 007 Rev 5 Migas", en: "Certified Procurement in Upstream Oil & Gas (PTK-007 Rev. 5)" }, meta: "Apr 2026 · ID: 143.PUOG.ALPHAPI.0426" },
-    { year: "2026", cat: "commercial", tag: "Commercial", name: { id: "Certified Sales Professional", en: "Certified Sales Professional" }, meta: "Apr 2026 · ID: ESAS/CSP-XXX-II-2026" },
-    { year: "2025", cat: "procurement", tag: "Project", name: { id: "Project Management (Oxford Home Study)", en: "Project Management (Oxford Home Study)" }, meta: "Mar 2025 · Oxford Home Study Center (OHSC)" },
-    { year: "2025", cat: "hse", tag: "SMK3", name: { id: "Sertifikasi Training Sistem Manajemen Keselamatan Kerja (SMK3)", en: "SMK3 Safety Management System Awareness (PP No. 50/2012)" }, meta: "Feb 2025 · ID: 34773/OT/ISS/II/2025" },
-    { year: "2025", cat: "hse", tag: "ISO 45001", name: { id: "Sertifikasi Training ISO 45001:2018 Safety Management System Awareness", en: "ISO 45001:2018 Safety Management System Awareness" }, meta: "Feb 2025 · ID: 34746/OT/ISS/II/2025" },
-    { year: "2025", cat: "hse", tag: "ISO 9001", name: { id: "Sertifikasi Training ISO 9001:2015 Quality Management System Awareness", en: "ISO 9001:2015 Quality Management System Awareness" }, meta: "Feb 2025 · ID: 34719/OT/ISS/II/2025" },
-    { year: "2025", cat: "hse", tag: "ISO 14001", name: { id: "Sertifikasi Training ISO 14001:2015 Environmental Management System Awareness", en: "ISO 14001:2015 Environmental Management System Awareness" }, meta: "Feb 2025 · ID: 34692/OT/ISS/II/2025" },
-    { year: "2024", cat: "hse", tag: "CSMS", name: { id: "Sertifikasi Training Contractor Safety Management System (CSMS) in Oil & Gas", en: "Contractor Safety Management System (CSMS) in Oil & Gas Project" }, meta: "Sep 2024 · ID: 005.CSMSOGP.ALPHAPI.IX.2024" },
+    { year: "2026", cat: "procurement", tag: "PTK-007", img: "assets/certs/ptk007.jpg", name: { id: "Tersertifikasi Pengadaan Barang dan Jasa PTK 007 Rev 5 Migas", en: "Certified Procurement in Upstream Oil & Gas (PTK-007 Rev. 5)" }, meta: "Apr 2026 · ID: 143.PUOG.ALPHAPI.0426" },
+    { year: "2026", cat: "commercial", tag: "Commercial", img: "assets/certs/csp.jpg", name: { id: "Certified Sales Professional", en: "Certified Sales Professional" }, meta: "Apr 2026 · ID: ESAS/CSP-XXX-II-2026" },
+    { year: "2025", cat: "procurement", tag: "Project", img: "assets/certs/pm.jpg", name: { id: "Project Management (Oxford Home Study)", en: "Project Management (Oxford Home Study)" }, meta: "Mar 2025 · Oxford Home Study Center (OHSC)" },
+    { year: "2025", cat: "hse", tag: "SMK3", img: "assets/certs/smk3.jpg", name: { id: "Sertifikasi Training Sistem Manajemen Keselamatan Kerja (SMK3)", en: "SMK3 Safety Management System Awareness (PP No. 50/2012)" }, meta: "Feb 2025 · ID: 34773/OT/ISS/II/2025" },
+    { year: "2025", cat: "hse", tag: "ISO 45001", img: "assets/certs/iso45001.jpg", name: { id: "Sertifikasi Training ISO 45001:2018 Safety Management System Awareness", en: "ISO 45001:2018 Safety Management System Awareness" }, meta: "Feb 2025 · ID: 34746/OT/ISS/II/2025" },
+    { year: "2025", cat: "hse", tag: "ISO 9001", img: "assets/certs/iso9001.jpg", name: { id: "Sertifikasi Training ISO 9001:2015 Quality Management System Awareness", en: "ISO 9001:2015 Quality Management System Awareness" }, meta: "Feb 2025 · ID: 34719/OT/ISS/II/2025" },
+    { year: "2025", cat: "hse", tag: "ISO 14001", img: "assets/certs/iso14001.jpg", name: { id: "Sertifikasi Training ISO 14001:2015 Environmental Management System Awareness", en: "ISO 14001:2015 Environmental Management System Awareness" }, meta: "Feb 2025 · ID: 34692/OT/ISS/II/2025" },
+    { year: "2024", cat: "hse", tag: "CSMS", img: "", name: { id: "Sertifikasi Training Contractor Safety Management System (CSMS) in Oil & Gas", en: "Contractor Safety Management System (CSMS) in Oil & Gas Project" }, meta: "Sep 2024 · ID: 005.CSMSOGP.ALPHAPI.IX.2024" },
+  ],
+
+  gallery: [
+    { src: "assets/gallery/01-rig.jpg", cap: { id: "Kunjungan Lokasi Rig Pengeboran", en: "Drilling Rig Site Visit" } },
+    { src: "assets/gallery/02-presentasi.jpg", cap: { id: "Presentasi & Koordinasi Proyek", en: "Project Presentation & Alignment" } },
+    { src: "assets/gallery/03-fgd.jpg", cap: { id: "Focus Group Discussion (FGD) Tim", en: "Cross-Functional Team FGD" } },
+    { src: "assets/gallery/04-award.jpg", cap: { id: "Apresiasi & Pencapaian Tim", en: "Team Recognition & Milestone" } },
+    { src: "assets/gallery/05-lapangan.jpg", cap: { id: "Operasional Lapangan Hulu Migas", en: "Upstream Field Operations" } },
+    { src: "assets/gallery/06-field.jpg", cap: { id: "Dokumentasi Lapangan & Rig", en: "Field & Rig Documentation" } },
   ],
 
   experience: [

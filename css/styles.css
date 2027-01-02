@@ -2207,20 +2207,43 @@ button:not(:disabled),
 }
 
 .modal-body {
-  padding: 22px 26px;
+  padding: 0 26px 22px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
+#modal-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .modal-stage {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 8;
   border-radius: 14px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
   background: var(--bg-alt);
   aspect-ratio: 16 / 9;
+  max-height: 44vh;
+  width: 100%;
+  margin-top: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 680px) {
+  .modal-body {
+    padding: 0 16px 18px;
+  }
+
+  .modal-stage {
+    max-height: 34vh;
+    margin-top: 10px;
+  }
 }
 
 .modal-stage img {

@@ -2490,10 +2490,43 @@ button:not(:disabled),
   .about-card,
   .impact-card,
   .results-sheet {
-    padding: 20px;
+    padding: 18px;
   }
 
-  .about-meta,
+  .about-headline {
+    margin-bottom: 10px;
+    font-size: 22px;
+  }
+
+  .about-copy {
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+
+  .card-divider {
+    margin: 14px 0;
+  }
+
+  .about-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+  }
+
+  .meta-item dt {
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+
+  .meta-item dd {
+    font-size: 12.5px;
+    line-height: 1.32;
+  }
+
+  .client-logos-bar {
+    padding-top: 16px;
+    gap: 10px;
+  }
+
   .projects-bento,
   .gallery-grid,
   .year-group,

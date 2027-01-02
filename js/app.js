@@ -418,11 +418,14 @@
       `;
     }
 
+    const formatRich = (str) =>
+      esc(str).replace(/\*\*(.+?)\*\*/g, '<strong style="color:var(--text);font-weight:700">$1</strong>');
+
     modalCase.innerHTML = `
-      <div class="case-box"><h3>${esc(lbl("problem"))}</h3><p>${esc(p.problem[state.lang])}</p></div>
-      <div class="case-box"><h3>${esc(lbl("solution"))}</h3><p>${esc(p.solution[state.lang])}</p></div>
+      <div class="case-box"><h3>${esc(lbl("problem"))}</h3><p>${formatRich(p.problem[state.lang])}</p></div>
+      <div class="case-box"><h3>${esc(lbl("solution"))}</h3><p>${formatRich(p.solution[state.lang])}</p></div>
       <div class="case-box"><h3>${esc(lbl("tools"))}</h3><p>${esc(p.tools)}</p></div>
-      <div class="case-box"><h3>${esc(lbl("impact"))}</h3><p>${esc(p.impact[state.lang])}</p></div>
+      <div class="case-box"><h3>${esc(lbl("impact"))}</h3><p>${formatRich(p.impact[state.lang])}</p></div>
     `;
 
     const msg =

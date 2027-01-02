@@ -292,12 +292,12 @@ window.PORTFOLIO_DATA = {
         en: "In-house DWI PHR web platform (Hybrid Flask/SQLite & SharePoint SSO) monitoring 190+ active contracts, burn-rate gap detection, 18-month Gantt timelines, and SLA analytics. (All screens show anonymized dummy data).",
       },
       problem: {
-        id: "Pelacakan ratusan kontrak pengeboran & amandemen lintas Zona 1, Zona 4, Zona Rokan, dan Regional 1 sebelumnya tersebar di banyak Excel manual sehingga rawan keterlambatan Contract In Place (~30%).",
-        en: "Tracking hundreds of drilling contracts and amendments across Zona 1, Zona 4, Zona Rokan, and Regional 1 relied on fragmented spreadsheets with ~30% recurring late Contract In Place risk.",
+        id: "Pelacakan ratusan kontrak pengeboran & amandemen lintas Zona 1, Zona 4, Zona Rokan, dan Regional 1 sebelumnya tersebar di banyak Excel manual sehingga rawan keterlambatan Tajak Pemboran yang menyebabkan **kerugian jutaan dollar bagi perusahaan**.",
+        en: "Tracking hundreds of drilling contracts and amendments across Zona 1, Zona 4, Zona Rokan, and Regional 1 relied on fragmented spreadsheets, creating risks of drilling spud-in delays that cause **millions of dollars in company losses**.",
       },
       solution: {
-        id: "Membangun sistem web arsitektur hibrida (Python Flask + SQLite lokal & SharePoint REST/SSO) dengan kalkulasi Hari Kerja otomatis (mengecualikan libur nasional), konversi consumption rate ke tanggal habis nilai, peta strategi Gantt 18 bulan, analitik bottleneck per tahap, manajemen vendor, dan audit trail RBAC.",
-        en: "Built a hybrid web platform (Python Flask + local SQLite & SharePoint REST/SSO) featuring automated working-day SLA calculation, burn-rate value-depletion forecasting, 18-month strategy Gantt maps, stage bottleneck analytics, vendor directory, and RBAC audit trails.",
+        id: "Membangun sistem web arsitektur hibrida (Python Flask + SQLite lokal & SharePoint REST/SSO) dengan sistem prediksi habis kontrak (early warning) untuk memicu early tender & amandemen, konversi consumption rate ke tanggal habis nilai, peta strategi Gantt 18 bulan, analitik bottleneck per tahap, manajemen vendor, dan audit trail RBAC.",
+        en: "Built a hybrid web platform (Python Flask + local SQLite & SharePoint REST/SSO) with an automated contract-expiry early warning system to trigger early tenders & amendments, burn-rate value-depletion forecasting, 18-month strategy Gantt maps, stage bottleneck analytics, vendor directory, and RBAC audit trails.",
       },
       tools: "Python Flask · SQLite · SharePoint SSO/REST · Chart.js · Vanilla JS · RBAC & Audit Trail",
       impact: {

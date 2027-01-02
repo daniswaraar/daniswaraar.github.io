@@ -1019,13 +1019,23 @@
   }
 
   function formatAiText(text) {
-    return esc(text)
+    let html = esc(text);
+    // Markdown links [label](https://...)
+    html = html.replace(
+      /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+    );
+    // Bare URLs not already inside href="..."
+    html = html.replace(
+      /(^|[\s>(])(https?:\/\/[^\s<)]+)/g,
+      '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>'
+    );
+    // Bold & clean bullet dots
+    html = html
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-      .replace(
-        /(https?:\/\/[^\s<]+)/g,
-        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
-      )
+      .replace(/(^|\n)\*\s+/g, "$1&bull; ")
       .replace(/\n/g, "<br>");
+    return html;
   }
 
   function appendAiBubble(role, text, isThinking = false) {

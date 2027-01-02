@@ -144,6 +144,7 @@
   }
 
   function renderSpotlight() {
+    if (!spotlightCard) return;
     const feat = DATA.projects.find((p) => p.featured);
     if (!feat || !feat.images.length) return;
     const img = feat.images[state.spotlightIdx] || feat.images[0];
@@ -191,10 +192,9 @@
       })
       .join("");
 
-    const list = DATA.projects.filter((p) => {
-      if (state.projectFilter === "all") return !p.featured;
-      return p.categories.includes(state.projectFilter);
-    });
+    const list = DATA.projects.filter(
+      (p) => state.projectFilter === "all" || p.categories.includes(state.projectFilter)
+    );
 
     projectsGrid.innerHTML = list
       .map((p) => {

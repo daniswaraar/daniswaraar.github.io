@@ -1300,12 +1300,11 @@ button:not(:disabled),
 
 .projects-bento {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .proj-card {
-  grid-column: span 6;
   border-radius: 20px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -1313,22 +1312,6 @@ button:not(:disabled),
   display: flex;
   flex-direction: column;
   transition: border-color 0.2s ease, transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.proj-card:nth-child(1) {
-  grid-column: span 7;
-}
-
-.proj-card:nth-child(2) {
-  grid-column: span 5;
-}
-
-.proj-card:nth-child(3) {
-  grid-column: span 5;
-}
-
-.proj-card:nth-child(4) {
-  grid-column: span 7;
 }
 
 .proj-card:hover {
@@ -2264,9 +2247,8 @@ button:not(:disabled),
     transform: none;
   }
 
-  .proj-card,
-  .proj-card:nth-child(n) {
-    grid-column: span 12;
+  .projects-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .spotlight-media {

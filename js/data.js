@@ -406,7 +406,7 @@ window.PORTFOLIO_DATA = {
       id: "mudah-catat-ai",
       statusType: "live",
       statusBadge: { id: "Live di Lynk.id", en: "Live on Lynk.id" },
-      categoryLabel: { id: "Produk SaaS · Telegram AI · 2 Visual", en: "SaaS Product · Telegram AI · 2 Visuals" },
+      categoryLabel: { id: "Produk SaaS · Telegram AI · 5 Layar", en: "SaaS Product · Telegram AI · 5 Screens" },
       title: {
         id: "Mudah Catat: Bot Pencatat Pengeluaran AI",
         en: "Mudah Catat: AI Expense Tracker Bot",
@@ -432,6 +432,9 @@ window.PORTFOLIO_DATA = {
       externalLabel: { id: "Lihat di Lynk.id ↗", en: "View on Lynk.id ↗" },
       images: [
         { src: "assets/projects/mudahcatat/01-utama.jpg", caption: { id: "Mudah Catat: Catat Pengeluaran Otomatis via Chat, Voice Note & Foto Struk langsung ke Google Sheets", en: "Mudah Catat: Automated Expense Logging via Chat, Voice Note & Receipt Scan into Google Sheets" } },
+        { src: "assets/projects/mudahcatat/03-dashboard-sheets.jpg", caption: { id: "Dashboard Google Sheets Otomatis: Ringkasan KPI, Rekap 8 Kategori, Grafik Donut & Perbandingan Bulanan (Data Dummy)", en: "Automated Google Sheets Dashboard: KPI Cards, 8-Category Summary, Donut Chart & Monthly Comparison (Dummy Data)" } },
+        { src: "assets/projects/mudahcatat/04-telegram-voice.jpg", caption: { id: "Demo Bot Telegram (Voice Note AI): Cukup Kirim Pesan Suara, AI Otomatis Transkrip, Kategorikan & Update Ringkasan", en: "Telegram Bot Demo (Voice Note AI): Send a Voice Note and AI Automatically Transcribes, Categorizes & Updates Summary" } },
+        { src: "assets/projects/mudahcatat/05-telegram-multi.jpg", caption: { id: "Demo Bot Telegram (Multi-Item Chat): Kirim Banyak Pengeluaran dalam 1 Pesan, Langsung Dipisah & Dikategorikan Otomatis", en: "Telegram Bot Demo (Multi-Item Chat): Log Multiple Expenses in 1 Message, Instantly Parsed & Categorized" } },
         { src: "assets/projects/mudahcatat/02-couple.jpg", caption: { id: "Paket Couple: 2 Akun Telegram Suami & Istri Otomatis Masuk 1 Google Sheets & Budget Bersama", en: "Couple Tier: 2 Telegram Accounts Synced Automatically into 1 Shared Google Sheet & Budget" } },
       ],
       assetFolder: "assets/projects/mudahcatat/",

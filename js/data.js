@@ -386,12 +386,12 @@ window.PORTFOLIO_DATA = {
   ],
 
   gallery: [
-    { src: "assets/gallery/01-rig.jpg", cap: { id: "Kunjungan Lokasi Rig Pengeboran", en: "Drilling Rig Site Visit" } },
-    { src: "assets/gallery/02-presentasi.jpg", cap: { id: "Presentasi & Koordinasi Proyek", en: "Project Presentation & Alignment" } },
-    { src: "assets/gallery/03-fgd.jpg", cap: { id: "Focus Group Discussion (FGD) Tim", en: "Cross-Functional Team FGD" } },
-    { src: "assets/gallery/06-mud-tank.jpg", cap: { id: "Inspeksi Lapangan · Area Mud Tank Rig", en: "Field Inspection · Rig Mud Tank Area" } },
-    { src: "assets/gallery/07-lobby-pdsi.jpg", cap: { id: "PT Pertamina Drilling Services Indonesia (PDSI)", en: "PT Pertamina Drilling Services Indonesia (PDSI)" } },
-    { src: "assets/gallery/09-pm-eon.jpg", cap: { id: "Project Manager · PT Eon Chemical Putra (Tambun Field)", en: "Project Manager · PT Eon Chemical Putra (Tambun Field)" } },
+    { src: "assets/gallery/01-rig.jpg", pos: "center 82%", cap: { id: "Kunjungan Lokasi Rig Pengeboran", en: "Drilling Rig Site Visit" } },
+    { src: "assets/gallery/02-presentasi.jpg", pos: "center 72%", cap: { id: "Presentasi & Koordinasi Proyek", en: "Project Presentation & Alignment" } },
+    { src: "assets/gallery/03-fgd.jpg", pos: "center center", cap: { id: "Focus Group Discussion (FGD) Tim", en: "Cross-Functional Team FGD" } },
+    { src: "assets/gallery/06-mud-tank.jpg", pos: "center 16%", cap: { id: "Inspeksi Lapangan · Area Mud Tank Rig", en: "Field Inspection · Rig Mud Tank Area" } },
+    { src: "assets/gallery/07-lobby-pdsi.jpg", pos: "center 28%", cap: { id: "PT Pertamina Drilling Services Indonesia (PDSI)", en: "PT Pertamina Drilling Services Indonesia (PDSI)" } },
+    { src: "assets/gallery/09-pm-eon.jpg", pos: "center center", cap: { id: "Project Manager · PT Eon Chemical Putra (Tambun Field)", en: "Project Manager · PT Eon Chemical Putra (Tambun Field)" } },
   ],
 
   experience: [

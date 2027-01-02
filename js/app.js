@@ -321,7 +321,9 @@
         <button type="button" class="gallery-tile" data-open-img="${esc(g.src)}" data-open-cap="${esc(
           g.cap[state.lang]
         )}" aria-label="${esc(g.cap[state.lang])}">
-          <img src="${esc(g.src)}" alt="${esc(g.cap[state.lang])}" width="640" height="480" loading="lazy" />
+          <img src="${esc(g.src)}" alt="${esc(g.cap[state.lang])}" style="object-position:${esc(
+          g.pos || "center center"
+        )}" width="640" height="480" loading="lazy" />
           <span class="gallery-tile-cap">${esc(g.cap[state.lang])}</span>
         </button>
       `

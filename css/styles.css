@@ -2647,13 +2647,13 @@ button:not(:disabled),
 /* Floating Action Stack (Chat WA + Tanya AI) */
 .fab-stack {
   position: fixed;
-  right: 16px;
-  bottom: calc(16px + env(safe-area-inset-bottom));
+  right: 22px;
+  bottom: calc(22px + env(safe-area-inset-bottom));
   z-index: 120;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 8px;
+  gap: 10px;
   opacity: 0;
   transform: translateY(14px) scale(0.96);
   pointer-events: none;
@@ -2676,23 +2676,29 @@ body.no-scroll .fab-stack {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  min-height: 42px;
-  padding: 0 16px;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 22px;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
+.fab-wa svg,
+.fab-ai svg {
+  width: 21px;
+  height: 21px;
+}
+
 .fab-wa {
   background: #16a34a;
   color: #ffffff;
   border: 0;
-  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.36), 0 2px 6px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 10px 26px rgba(22, 163, 74, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
 }
 
 .fab-wa:hover {
@@ -2704,7 +2710,7 @@ body.no-scroll .fab-stack {
   background: var(--surface-raised);
   color: var(--text);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
 }
 
 .fab-ai:hover {
@@ -2717,18 +2723,18 @@ body.no-scroll .fab-stack {
 /* Tanya AI Chat Panel */
 .ai-chat-panel {
   position: fixed;
-  right: 16px;
-  bottom: calc(114px + env(safe-area-inset-bottom));
+  right: 22px;
+  bottom: calc(138px + env(safe-area-inset-bottom));
   z-index: 135;
-  width: min(370px, calc(100vw - 32px));
-  max-height: min(520px, 72vh);
+  width: min(460px, calc(100vw - 32px));
+  max-height: min(640px, 76vh);
   display: flex;
   flex-direction: column;
-  border-radius: 20px;
+  border-radius: 22px;
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 28px 68px rgba(0, 0, 0, 0.6);
   overflow: hidden;
 }
 
@@ -2736,8 +2742,8 @@ body.no-scroll .fab-stack {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 14px 16px;
+  gap: 12px;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--border);
   background: var(--surface-raised);
 }
@@ -2745,12 +2751,12 @@ body.no-scroll .fab-stack {
 .ai-chat-head-info {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
 }
 
 .ai-dot {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: #10b981;
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
@@ -2759,38 +2765,38 @@ body.no-scroll .fab-stack {
 
 .ai-chat-title {
   margin: 0;
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 700;
   color: var(--text);
 }
 
 .ai-chat-sub {
-  margin: 1px 0 0;
-  font-size: 11.5px;
+  margin: 2px 0 0;
+  font-size: 12.5px;
   color: var(--text-muted);
 }
 
 .ai-close-btn {
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
 }
 
 .ai-chat-messages {
   flex: 1;
   overflow-y: auto;
-  padding: 14px;
+  padding: 16px 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  min-height: 180px;
+  gap: 12px;
+  min-height: 250px;
 }
 
 .ai-msg {
   max-width: 88%;
-  padding: 10px 13px;
-  border-radius: 14px;
-  font-size: 13px;
-  line-height: 1.48;
+  padding: 12px 15px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.52;
   word-wrap: break-word;
 }
 
@@ -2826,18 +2832,18 @@ body.no-scroll .fab-stack {
 .ai-chat-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 0 14px 10px;
+  gap: 7px;
+  padding: 0 18px 12px;
 }
 
 .ai-chip {
-  padding: 5px 10px;
+  padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg-alt);
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
   transition: border-color 0.18s ease, color 0.18s ease;
@@ -2851,8 +2857,8 @@ body.no-scroll .fab-stack {
 .ai-chat-form {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: 10px;
+  padding: 12px 14px;
   border-top: 1px solid var(--border);
   background: var(--surface-raised);
 }
@@ -2860,14 +2866,14 @@ body.no-scroll .fab-stack {
 .ai-chat-input {
   flex: 1;
   min-width: 0;
-  height: 38px;
-  padding: 0 12px;
+  height: 44px;
+  padding: 0 16px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .ai-chat-input:focus {
@@ -2876,8 +2882,8 @@ body.no-scroll .fab-stack {
 }
 
 .ai-chat-send {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 0;
   background: var(--cta-bg);
@@ -2892,6 +2898,32 @@ body.no-scroll .fab-stack {
 .ai-chat-send:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+@media (max-width: 680px) {
+  .fab-stack {
+    right: 14px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    gap: 8px;
+  }
+
+  .fab-wa,
+  .fab-ai {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 13.5px;
+  }
+
+  .ai-chat-panel {
+    right: 12px;
+    bottom: calc(122px + env(safe-area-inset-bottom));
+    width: calc(100vw - 24px);
+    max-height: 70vh;
+  }
+
+  .ai-chat-messages {
+    min-height: 200px;
+  }
 }
 
 /* Wide desktop (>= 1440px) Hero scale & balance */

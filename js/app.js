@@ -628,12 +628,23 @@
           const rect = heroSection.getBoundingClientRect();
           motion.tmx = (e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
           motion.tmy = (e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
+
+          // Cursor light: spotlight on the hero + a brightened copy of the portrait revealed around the pointer
+          heroSection.classList.add("is-lit");
+          heroSection.style.setProperty("--sx", `${(e.clientX - rect.left).toFixed(0)}px`);
+          heroSection.style.setProperty("--sy", `${(e.clientY - rect.top).toFixed(0)}px`);
+          if (heroStage) {
+            const sr = heroStage.getBoundingClientRect();
+            heroStage.style.setProperty("--px", `${(e.clientX - sr.left).toFixed(0)}px`);
+            heroStage.style.setProperty("--py", `${(e.clientY - sr.top).toFixed(0)}px`);
+          }
         },
         { passive: true }
       );
       heroSection.addEventListener("pointerleave", () => {
         motion.tmx = 0;
         motion.tmy = 0;
+        heroSection.classList.remove("is-lit");
       });
     }
 
@@ -748,26 +759,6 @@
     });
     certNext.addEventListener("click", () => {
       certsBody.scrollBy({ left: 340, behavior: "smooth" });
-    });
-  }
-
-  // Adika-style Hero Figure Toggle (Real Cutout Portrait <-> 3D Obsidian Bust)
-  const swapBtn = document.getElementById("figure-swap-btn");
-  const figureImg = document.getElementById("hero-figure-img");
-  let showing3d = false;
-  if (swapBtn && figureImg && DATA.assets) {
-    swapBtn.addEventListener("click", () => {
-      showing3d = !showing3d;
-      swapBtn.setAttribute("aria-pressed", String(showing3d));
-      if (showing3d) {
-        figureImg.src = DATA.assets.figure3d;
-        figureImg.className = "hero-figure-3d";
-        figureImg.alt = "3D Obsidian Chrome Centerpiece";
-      } else {
-        figureImg.src = DATA.assets.portraitCutout;
-        figureImg.className = "hero-figure-cutout";
-        figureImg.alt = "Daniswara Al Ghaniy Rodhy";
-      }
     });
   }
 

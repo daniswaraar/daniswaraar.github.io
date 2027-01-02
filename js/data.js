@@ -20,9 +20,9 @@ window.PORTFOLIO_DATA = {
       "nav.experience": "Karir",
       "nav.contact": "Hubungi saya",
       "hero.status": "Tersedia untuk proyek & kolaborasi",
-      "hero.heading": "Saya bangun sistem digital untuk masalah nyata.",
+      "hero.heading": "Sistem operasional untuk bisnis Anda.",
       "hero.bio":
-        'Planning & Evaluation Engineer di PT Pertamina Hulu Rokan. Lulusan Teknik Perminyakan UPN "Veteran" Yogyakarta.',
+        "Dashboard keuangan, kontrol stok, kasir, dan otomasi kerja, dibangun dengan disiplin engineer hulu migas.",
       "hero.ctaProjects": "Lihat proyek",
       "hero.ctaWa": "Diskusi via WhatsApp",
       "hero.portraitSlot": "Slot Foto Cutout PNG",
@@ -85,9 +85,9 @@ window.PORTFOLIO_DATA = {
       "nav.experience": "Experience",
       "nav.contact": "Contact me",
       "hero.status": "Available for projects & opportunities",
-      "hero.heading": "I build digital systems for real operations.",
+      "hero.heading": "Operational systems for your business.",
       "hero.bio":
-        'Planning & Evaluation Engineer at PT Pertamina Hulu Rokan. Petroleum Engineering graduate, UPN "Veteran" Yogyakarta.',
+        "Financial dashboards, stock control, POS, and workflow automation, built with an upstream oil & gas engineer's discipline.",
       "hero.ctaProjects": "See projects",
       "hero.ctaWa": "Chat on WhatsApp",
       "hero.portraitSlot": "Cutout Portrait PNG Slot",

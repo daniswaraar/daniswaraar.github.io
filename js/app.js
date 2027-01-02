@@ -38,6 +38,7 @@
   const spotlightCard = document.getElementById("spotlight-card");
   const projectFilters = document.getElementById("project-filters");
   const projectsGrid = document.getElementById("projects-grid");
+  const sideProjectsGrid = document.getElementById("side-projects-grid");
   const certFilters = document.getElementById("cert-filters");
   const certsBody = document.getElementById("certs-body");
   const galleryGrid = document.getElementById("gallery-grid");
@@ -244,6 +245,77 @@
       .join("");
   }
 
+  function findProjectById(id) {
+    return (
+      DATA.projects.find((x) => x.id === id) ||
+      (DATA.sideProjects || []).find((x) => x.id === id) ||
+      null
+    );
+  }
+
+  function renderSideProjects() {
+    if (!sideProjectsGrid || !DATA.sideProjects) return;
+
+    sideProjectsGrid.innerHTML = DATA.sideProjects
+      .map((p) => {
+        const cover = p.images && p.images.length ? p.images[0] : null;
+        const badgeCls =
+          p.statusType === "live"
+            ? "side-badge is-live"
+            : p.statusType === "soon"
+            ? "side-badge is-soon"
+            : "side-badge";
+        const slotPill = p.slotLabel ? p.slotLabel[state.lang] : lbl("slot");
+        const slotMeta = p.slotMeta || p.assetFolder;
+        const media = cover
+          ? `<img src="${esc(cover.src)}" alt="${esc(p.title[state.lang])}" width="1024" height="1024" loading="lazy" />`
+          : `
+            <div class="inprogress-slot">
+              <div class="ip-head">
+                <span class="ip-pill">${esc(slotPill)}</span>
+                <span class="ip-ratio">R&amp;D</span>
+              </div>
+              <div class="ip-center">
+                <p class="ip-title">${esc(p.title[state.lang])}</p>
+                <p class="ip-sub">${esc(slotMeta)}</p>
+              </div>
+              <div class="ip-path">${esc(p.categoryLabel[state.lang])}</div>
+            </div>
+          `;
+
+        return `
+          <article class="proj-card side-card">
+            <div class="proj-media">${media}</div>
+            <div class="proj-body">
+              <div class="proj-meta-bar">
+                <span class="proj-cat">${esc(p.categoryLabel[state.lang])}</span>
+                ${
+                  p.statusBadge
+                    ? `<span class="${badgeCls}">${esc(p.statusBadge[state.lang])}</span>`
+                    : ""
+                }
+              </div>
+              <h3 class="project-title proj-title">${esc(p.title[state.lang])}</h3>
+              <p class="proj-desc">${esc(p.desc[state.lang])}</p>
+              <div class="proj-foot">
+                ${
+                  p.externalUrl
+                    ? `<a class="proj-ext-link" href="${esc(p.externalUrl)}" target="_blank" rel="noopener noreferrer">${esc(
+                        p.externalLabel[state.lang]
+                      )}</a>`
+                    : `<span class="proj-stack">${esc(p.tools)}</span>`
+                }
+                <button type="button" class="text-action" data-open-project="${p.id}">${esc(
+          lbl("openCase")
+        )}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
   function renderCerts() {
     certFilters.innerHTML = DATA.certCategories
       .map((c) => {
@@ -377,7 +449,7 @@
   }
 
   function renderModal() {
-    const p = DATA.projects.find((x) => x.id === state.modalProjectId);
+    const p = findProjectById(state.modalProjectId);
     if (!p) return;
 
     modalCat.textContent = p.categoryLabel[state.lang];
@@ -408,16 +480,18 @@
         }
       `;
     } else {
+      const slotPill = p.slotLabel ? p.slotLabel[state.lang] : lbl("slot");
+      const slotSub = p.slotMeta || lbl("slotSub");
       modalGallery.innerHTML = `
         <div class="modal-stage">
           <div class="inprogress-slot">
             <div class="ip-head">
-              <span class="ip-pill">${esc(lbl("slot"))}</span>
+              <span class="ip-pill">${esc(slotPill)}</span>
               <span class="ip-ratio">16:10</span>
             </div>
             <div class="ip-center">
               <p class="ip-title">${esc(p.title[state.lang])}</p>
-              <p class="ip-sub">${esc(lbl("slotSub"))}</p>
+              <p class="ip-sub">${esc(slotSub)}</p>
             </div>
             <div class="ip-path">${esc(p.assetFolder)}</div>
           </div>
@@ -435,11 +509,17 @@
       <div class="case-box"><h3>${esc(lbl("impact"))}</h3><p>${formatRich(p.impact[state.lang])}</p></div>
     `;
 
-    const msg =
-      state.lang === "en"
-        ? `Hi Daniswara, I saw your "${p.title.en}" case study and would like to discuss a similar system.`
-        : `Halo Daniswara, saya melihat studi kasus "${p.title.id}" dan tertarik mendiskusikan sistem serupa.`;
-    modalWa.href = `https://wa.me/6283865643727?text=${encodeURIComponent(msg)}`;
+    if (p.externalUrl) {
+      modalWa.href = p.externalUrl;
+      modalWa.textContent = p.externalLabel[state.lang];
+    } else {
+      const msg =
+        state.lang === "en"
+          ? `Hi Daniswara, I saw your "${p.title.en}" case study and would like to discuss a similar system.`
+          : `Halo Daniswara, saya melihat studi kasus "${p.title.id}" dan tertarik mendiskusikan sistem serupa.`;
+      modalWa.href = `https://wa.me/6283865643727?text=${encodeURIComponent(msg)}`;
+      modalWa.textContent = DATA.ui[state.lang]["modal.cta"];
+    }
   }
 
   function openModal(id) {
@@ -460,7 +540,7 @@
   }
 
   function openLightbox() {
-    const p = DATA.projects.find((x) => x.id === state.modalProjectId);
+    const p = findProjectById(state.modalProjectId);
     if (!p || !p.images.length) return;
     const cur = p.images[state.modalImgIdx];
     lightboxImg.src = cur.src;
@@ -510,6 +590,7 @@
     renderSkills();
     renderSpotlight();
     renderProjects();
+    renderSideProjects();
     renderCerts();
     renderGallery();
     renderExperience();

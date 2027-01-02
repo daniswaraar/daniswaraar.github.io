@@ -47,6 +47,8 @@ window.PORTFOLIO_DATA = {
       "skills.sub": "Engineering, Sistem & Otomasi",
       "projects.title": "Proyek",
       "projects.sub": "Studi Kasus & Sistem Operasional",
+      "side.title": "Proyek Mandiri & Eksperimen",
+      "side.sub": "Produk Rilis, Mobile, Desktop & AI",
       "showcase.title": "Desain sistem",
       "showcase.sub": "Migas, properti, klinik, dan gudang, dirancang layar demi layar untuk kerja nyata.",
       "certs.title": "Sertifikasi",
@@ -120,6 +122,8 @@ window.PORTFOLIO_DATA = {
       "skills.sub": "Engineering, Systems & Automation",
       "projects.title": "Projects",
       "projects.sub": "Case Studies & Operational Systems",
+      "side.title": "Side Projects & Labs",
+      "side.sub": "Shipped Products, Mobile, Desktop & AI",
       "showcase.title": "System design",
       "showcase.sub": "Oil & gas, property finance, clinics, and warehouses, crafted screen by screen.",
       "certs.title": "Certifications",
@@ -394,6 +398,105 @@ window.PORTFOLIO_DATA = {
         { src: "assets/projects/stock/07-mobile-owner.jpg", caption: { id: "Tampilan Mobile Owner: Pantau Omzet, Stok Kritis, Piutang Overdue & Audit Log di HP", en: "Mobile Owner View: Monitor Revenue, Low Stock, Overdue Credit & Audit Logs on Phone" } },
       ],
       assetFolder: "assets/projects/stock/",
+    },
+  ],
+
+  sideProjects: [
+    {
+      id: "mudah-catat-ai",
+      statusType: "live",
+      statusBadge: { id: "Live di Lynk.id", en: "Live on Lynk.id" },
+      categoryLabel: { id: "Produk SaaS · Telegram AI · 2 Visual", en: "SaaS Product · Telegram AI · 2 Visuals" },
+      title: {
+        id: "Mudah Catat: Bot Pencatat Pengeluaran AI",
+        en: "Mudah Catat: AI Expense Tracker Bot",
+      },
+      desc: {
+        id: "Bot Telegram AI pencatat pengeluaran otomatis (chat, voice note, foto struk/QRIS) langsung masuk Google Sheets + 3 grafik & paket Couple. Sudah rilis aktif di Lynk.id.",
+        en: "AI Telegram bot that logs expenses from text, voice notes, and receipt/QRIS photos straight into Google Sheets with 3 charts & Couple sync. Live on Lynk.id.",
+      },
+      problem: {
+        id: "Banyak orang dan pasangan ingin rapi mencatat keuangan harian, tetapi **malas buka spreadsheet manual setiap kali jajan** sehingga catatan selalu berhenti di minggu pertama.",
+        en: "Individuals and couples want clean daily expense tracking, yet **manual spreadsheet entry creates friction** that causes tracking habits to drop off within a week.",
+      },
+      solution: {
+        id: "Membangun **Micro-SaaS Bot Telegram + Google Apps Script + Gemini AI**: input lewat **chat teks, voice note, dan scan foto struk/QRIS**, kategorisasi otomatis 2 lapis, **Budget Alert bulanan (>=80% & >=100%)**, **laporan mingguan otomatis**, **paket Couple (2 akun Telegram ke 1 Google Sheets)**, serta **auto-webhook Lynk.id dengan aktivasi lisensi 5 detik**.",
+        en: "Built a **Telegram Bot Micro-SaaS on Google Apps Script + Gemini AI**: input via **text, voice notes, and receipt/QRIS vision**, 2-layer auto-categorization, **monthly budget alerts (>=80% & >=100%)**, **automated weekly recaps**, **Couple mode (2 accounts synced to 1 Google Sheet)**, and **Lynk.id webhook with 5-second license activation**.",
+      },
+      tools: "Google Apps Script · Telegram Bot API · Gemini Vision & Audio · Google Sheets SaaS · Lynk.id Webhook",
+      impact: {
+        id: "**Sudah rilis komersial di Lynk.id (`lynk.id/mudahcatat`)** dengan pembayaran otomatis 24 jam (QRIS/VA) dan **sudah digunakan oleh pelanggan aktif** (paket Personal Lifetime, Couple Lifetime, & Bulanan).",
+        en: "**Commercially live on Lynk.id (`lynk.id/mudahcatat`)** with automated 24/7 QRIS/VA checkout and **active paying users** across Personal Lifetime, Couple Lifetime, and Monthly tiers.",
+      },
+      externalUrl: "https://lynk.id/mudahcatat",
+      externalLabel: { id: "Lihat di Lynk.id ↗", en: "View on Lynk.id ↗" },
+      images: [
+        { src: "assets/projects/mudahcatat/01-utama.jpg", caption: { id: "Mudah Catat: Catat Pengeluaran Otomatis via Chat, Voice Note & Foto Struk langsung ke Google Sheets", en: "Mudah Catat: Automated Expense Logging via Chat, Voice Note & Receipt Scan into Google Sheets" } },
+        { src: "assets/projects/mudahcatat/02-couple.jpg", caption: { id: "Paket Couple: 2 Akun Telegram Suami & Istri Otomatis Masuk 1 Google Sheets & Budget Bersama", en: "Couple Tier: 2 Telegram Accounts Synced Automatically into 1 Shared Google Sheet & Budget" } },
+      ],
+      assetFolder: "assets/projects/mudahcatat/",
+    },
+    {
+      id: "inkmind-notes",
+      statusType: "personal",
+      statusBadge: { id: "Personal App", en: "Personal App" },
+      categoryLabel: { id: "Android & Tablet · Desktop Companion", en: "Android & Tablet · Desktop Companion" },
+      title: {
+        id: "InkMind: Mobile & Tablet AI Note-Writing + Desktop Companion",
+        en: "InkMind: Mobile & Tablet AI Note-Writing + Desktop Companion",
+      },
+      desc: {
+        id: "Aplikasi catatan tulis tangan & ketik untuk Android/Tablet (stylus pressure, palm rejection, AI Smart Tidy & Gemini AI Companion) yang dirancang terhubung dengan Desktop App Companion.",
+        en: "Hybrid handwriting & typing studio for Android/Tablets (stylus pressure, palm rejection, AI Smart Tidy & Gemini AI Companion) designed to pair with a Desktop Companion.",
+      },
+      problem: {
+        id: "Catatan rapat dan ide teknis yang ditulis tangan di tablet sering **berantakan, sulit dicari ulang, dan terpisah dari alur kerja di laptop/desktop**.",
+        en: "Handwritten meeting notes and technical sketches on tablets often **stay messy, hard to search, and disconnected from desktop workflows**.",
+      },
+      solution: {
+        id: "Merancang **InkMind (Kotlin + Jetpack Compose + Gemini AI)**: kanvas hybrid **stylus pressure/tilt + palm rejection + blok teks ketik**, pilihan kertas editorial (Blank/Ruled/Dot/Graph), **AI Smart Tidy** untuk merapikan tulisan tangan, **AI Companion rail** (rangkum, jelaskan, & buat kuis dari kanvas), serta integrasi **Desktop App Companion**.",
+        en: "Built **InkMind (Kotlin + Jetpack Compose + Gemini AI)**: hybrid **stylus pressure/tilt + palm rejection + typed text canvas**, editorial paper templates, **AI Smart Tidy** handwriting cleanup, docked **AI Companion rail** (summarize, explain, quiz from canvas), and **Desktop Companion** workflow.",
+      },
+      tools: "Kotlin · Jetpack Compose · Gemini AI · Stylus Canvas Engine · Desktop Companion",
+      impact: {
+        id: "Menyatukan kenyamanan **tulis tangan bebas distraksi di tablet** dengan **kecerdasan AI dan akses cepat lintas perangkat (Mobile/Tablet ↔ Desktop)**.",
+        en: "Combines **distraction-free tablet handwriting** with **AI synthesis and seamless cross-device access (Mobile/Tablet ↔ Desktop)**.",
+      },
+      slotLabel: { id: "Personal App", en: "Personal App" },
+      slotMeta: "Kotlin · Jetpack Compose · Gemini AI",
+      images: [],
+      assetFolder: "InkMind · Android 16 & Desktop",
+    },
+    {
+      id: "mobile-kacamata-ai",
+      statusType: "soon",
+      statusBadge: { id: "Coming Soon", en: "Coming Soon" },
+      categoryLabel: { id: "Wearable · AI Vision · R&D", en: "Wearable · AI Vision · R&D" },
+      title: {
+        id: "Mobile Kacamata AI",
+        en: "AI Smart Glasses Mobile Companion",
+      },
+      desc: {
+        id: "Eksperimen aplikasi mobile pendamping kacamata AI berbasis multimodal vision & suara untuk asisten kontekstual dan pencatatan hands-free secara real-time.",
+        en: "Experimental mobile companion app for AI smart glasses powered by real-time multimodal vision & voice for hands-free assistance and capture.",
+      },
+      problem: {
+        id: "Saat bergerak di lapangan atau rapat, membuka HP untuk mencatat informasi visual atau bertanya ke AI sering **memutus fokus dan tidak praktis**.",
+        en: "In field operations or on the move, pulling out a phone to capture visual context or query AI **breaks focus and slows down hands-free work**.",
+      },
+      solution: {
+        id: "Merancang **aplikasi pendamping kacamata AI (Coming Soon)** yang menghubungkan **input kamera/audio wearable ke model AI multimodal** untuk pengenalan objek, rangkuman cepat, dan perintah suara hands-free.",
+        en: "Designing a **wearable AI companion app (Coming Soon)** connecting **smart-glasses camera/audio streams to multimodal AI** for instant visual recognition, quick notes, and voice commands.",
+      },
+      tools: "Android Mobile · Multimodal AI Vision · Voice Streaming · Wearable Companion (R&D)",
+      impact: {
+        id: "Tahap **Coming Soon (R&D aktif)** sebagai eksplorasi asisten operasional & produktivitas hands-free generasi berikutnya.",
+        en: "Currently **Coming Soon (active R&D)** exploring next-generation hands-free operational & productivity assistants.",
+      },
+      slotLabel: { id: "Coming Soon", en: "Coming Soon" },
+      slotMeta: "AI Vision · Wearable Companion R&D",
+      images: [],
+      assetFolder: "Coming Soon",
     },
   ],
 

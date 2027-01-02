@@ -60,6 +60,7 @@
 
   const contactForm = document.getElementById("contact-form");
   const formFeedback = document.getElementById("form-feedback");
+  const fabWa = document.getElementById("fab-wa");
 
   function esc(s) {
     return String(s)
@@ -612,6 +613,10 @@
     navLinks.forEach((a) => {
       a.classList.toggle("is-active", a.getAttribute("data-nav") === active);
     });
+
+    if (fabWa) {
+      fabWa.classList.toggle("is-visible", window.scrollY > 360);
+    }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
 

@@ -70,6 +70,7 @@ window.PORTFOLIO_DATA = {
       "footer.top": "Kembali ke atas",
       "modal.cta": "Diskusikan sistem serupa",
       "modal.close": "Tutup",
+      "fab.wa": "Chat WA",
       labels: {
         problem: "Masalah",
         solution: "Solusi",
@@ -145,6 +146,7 @@ window.PORTFOLIO_DATA = {
       "footer.top": "Back to top",
       "modal.cta": "Discuss a similar system",
       "modal.close": "Close",
+      "fab.wa": "WhatsApp",
       labels: {
         problem: "Problem",
         solution: "Solution",

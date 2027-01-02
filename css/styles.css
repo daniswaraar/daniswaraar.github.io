@@ -2436,24 +2436,64 @@ button:not(:disabled),
   }
 }
 
+@media (max-width: 768px) {
+  .about-photo-tall {
+    display: none;
+  }
+}
+
 @media (max-width: 680px) {
+  .hero {
+    padding: 72px 0 26px;
+    min-height: auto;
+  }
+
+  .hero-stage {
+    gap: 12px;
+  }
+
+  .portrait-stage {
+    width: min(198px, 55vw);
+  }
+
+  .hero-heading {
+    font-size: clamp(27px, 7.6vw, 34px);
+    margin-bottom: 8px;
+  }
+
+  .hero-bio {
+    font-size: 13.5px;
+    margin-bottom: 14px;
+  }
+
+  .hero-ctas {
+    gap: 8px;
+  }
+
+  .hero-ctas .pill-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 14px;
+    min-height: 44px;
+    font-size: 13.5px;
+  }
+
   .section {
-    padding: 60px 0;
+    padding: 46px 0;
   }
 
   .section-banner {
     border-radius: 22px;
-    padding: 18px 20px;
+    padding: 16px 18px;
   }
 
   .about-card,
   .impact-card,
   .results-sheet {
-    padding: 22px;
+    padding: 20px;
   }
 
   .about-meta,
-  .about-impact-strip,
   .projects-bento,
   .gallery-grid,
   .year-group,
@@ -2461,29 +2501,31 @@ button:not(:disabled),
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .showcase-wall {
+  .about-impact-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
-  .wall-col.col-c {
-    display: none;
+  .about-impact-strip .impact-row {
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .about-impact-strip .impact-row:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
+  .about-impact-strip .impact-row dt {
+    font-size: 17px;
+  }
+
+  .about-impact-strip .impact-row dd {
+    font-size: 11.5px;
   }
 
   .cert-slide {
     flex: 0 0 260px;
-  }
-
-  .about-impact-strip .impact-row {
-    border-right: 0;
-    padding-right: 0;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .about-photo-tall {
-    min-height: 360px;
-    aspect-ratio: 3 / 4;
   }
 
   .gallery-tile:nth-child(odd),
@@ -2499,6 +2541,45 @@ button:not(:disabled),
   .tilt-right {
     transform: none;
   }
+}
+
+/* Floating WhatsApp CTA for Mobile / IG Leads */
+.fab-wa {
+  position: fixed;
+  right: 16px;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 120;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(22, 163, 74, 0.38), 0 2px 6px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+
+.fab-wa.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.fab-wa:hover {
+  background: #15803d;
+}
+
+body.no-scroll .fab-wa {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Wide desktop (>= 1440px) Hero scale & balance */

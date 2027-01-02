@@ -375,6 +375,7 @@
 
     const isAuto = state.certFilter === "all";
     certsBody.classList.toggle("is-auto", isAuto);
+    certsBody.scrollLeft = 0;
     const navWrap = document.querySelector(".carousel-nav");
     if (navWrap) navWrap.hidden = isAuto;
 

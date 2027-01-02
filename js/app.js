@@ -60,7 +60,15 @@
 
   const contactForm = document.getElementById("contact-form");
   const formFeedback = document.getElementById("form-feedback");
-  const fabWa = document.getElementById("fab-wa");
+  const fabStack = document.getElementById("fab-stack");
+  const fabAi = document.getElementById("fab-ai");
+  const aiPanel = document.getElementById("ai-chat-panel");
+  const aiClose = document.getElementById("ai-chat-close");
+  const aiMessages = document.getElementById("ai-chat-messages");
+  const aiChips = document.getElementById("ai-chat-chips");
+  const aiForm = document.getElementById("ai-chat-form");
+  const aiInput = document.getElementById("ai-chat-input");
+  const aiSend = document.getElementById("ai-chat-send");
 
   function esc(s) {
     return String(s)
@@ -615,8 +623,8 @@
       a.classList.toggle("is-active", a.getAttribute("data-nav") === active);
     });
 
-    if (fabWa) {
-      fabWa.classList.toggle("is-visible", window.scrollY > 360);
+    if (fabStack) {
+      fabStack.classList.toggle("is-visible", window.scrollY > 360);
     }
   }
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -895,6 +903,205 @@
     });
     certNext.addEventListener("click", () => {
       certsBody.scrollBy({ left: 340, behavior: "smooth" });
+    });
+  }
+
+  // ==========================================================================
+  // TANYA AI WIDGET (Secure Google Apps Script -> Gemini API Proxy + Fallback)
+  // ==========================================================================
+  const aiState = {
+    history: [],
+    turnCount: 0,
+    maxTurns: 10,
+    busy: false,
+    initialized: false,
+  };
+
+  function getAiStrings() {
+    if (state.lang === "en") {
+      return {
+        greeting:
+          "Hi! I'm **Daniswara's AI Assistant**. Ask me about his Oil & Gas systems (PHR, BidEye), business apps (Clinic, KPR, Building Material Store), or **Mudah Catat** on Lynk.id.",
+        placeholder: "Type your question...",
+        thinking: "Thinking...",
+        limitMsg:
+          "You've reached the 10-question session limit. Feel free to continue directly via **Chat WA**!",
+        chips: [
+          "What system fits my business?",
+          "Tell me about PHR & O&G work",
+          "Clinic & Store POS features",
+          "Info about Mudah Catat (Lynk.id)",
+        ],
+      };
+    }
+    return {
+      greeting:
+        "Halo! Saya **Asisten AI Daniswara**. Silakan tanya soal sistem Migas (PHR, BidEye), sistem bisnis (Klinik, KPR, Toko Bangunan), atau **Mudah Catat** di Lynk.id.",
+      placeholder: "Tulis pertanyaan Anda...",
+      thinking: "Sedang mengetik...",
+      limitMsg:
+        "Batas 10 pertanyaan per sesi sudah tercapai. Silakan lanjut diskusi langsung lewat tombol **Chat WA** ya!",
+      chips: [
+        "Sistem apa untuk bisnis saya?",
+        "Pengalaman Migas & PHR",
+        "Fitur Klinik & Toko Bangunan",
+        "Cara order Mudah Catat",
+      ],
+    };
+  }
+
+  function formatAiText(text) {
+    return esc(text)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(
+        /(https?:\/\/[^\s<]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+      )
+      .replace(/\n/g, "<br>");
+  }
+
+  function appendAiBubble(role, text, isThinking = false) {
+    if (!aiMessages) return null;
+    const div = document.createElement("div");
+    div.className = `ai-msg ${role === "user" ? "is-user" : "is-bot"}${
+      isThinking ? " is-thinking" : ""
+    }`;
+    div.innerHTML = isThinking ? esc(text) : formatAiText(text);
+    aiMessages.appendChild(div);
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+    return div;
+  }
+
+  function renderAiChips() {
+    if (!aiChips) return;
+    const s = getAiStrings();
+    if (aiInput) aiInput.placeholder = s.placeholder;
+    aiChips.innerHTML = s.chips
+      .map((c) => `<button type="button" class="ai-chip" data-ai-chip="${esc(c)}">${esc(c)}</button>`)
+      .join("");
+  }
+
+  function localAiFallback(q) {
+    const low = q.toLowerCase();
+    const isEn = state.lang === "en";
+    if (low.includes("mudah") || low.includes("lynk") || low.includes("pengeluaran") || low.includes("bot")) {
+      return isEn
+        ? "**Mudah Catat** is an AI Telegram expense tracker (text, voice notes, receipt/QRIS scan) synced straight into Google Sheets with 3 charts & Couple mode. Live now at https://lynk.id/mudahcatat."
+        : "**Mudah Catat** adalah Bot Telegram AI pencatat pengeluaran otomatis (chat, voice note, foto struk/QRIS) langsung masuk Google Sheets + 3 grafik & paket Couple. Bisa langsung dicoba/order di https://lynk.id/mudahcatat.";
+    }
+    if (low.includes("phr") || low.includes("migas") || low.includes("oil") || low.includes("tender") || low.includes("bideye")) {
+      return isEn
+        ? "Daniswara is a Planning & Evaluation Engineer at **Pertamina Hulu Rokan (PHR)**. He built the in-house **PHR Contract Monitoring** platform (~IDR 1.3B/yr vendor software savings) and **BidEye** (9-module PTK-007 O&G Tender Management with 0% admin errors)."
+        : "Daniswara saat ini bekerja sebagai Planning & Evaluation Engineer di **PT Pertamina Hulu Rokan (PHR)**. Ia membangun **PHR Mitigation & Contract Monitoring** (hemat ~Rp 1,3 M/thn) dan **BidEye O&G Tender Management** (9 modul PTK-007, 0% gagal administrasi).";
+    }
+    if (low.includes("klinik") || low.includes("clinic") || low.includes("toko") || low.includes("store") || low.includes("pos") || low.includes("stok")) {
+      return isEn
+        ? "For business operations, Daniswara built **Dr. Rodhy Clinic** (POS, BOM auto-deduct, WA promos, therapist commissions) and **Building Material Store System** (850-SKU multi-UOM POS, blind cash count with zero variance, and Telegram Owner anti-fraud alerts)."
+        : "Untuk operasional bisnis, Daniswara membangun **Dr. Rodhy Clinic** (Kasir POS, auto-potong stok BOM, komisi terapis) dan **Sistem Toko Bangunan** (POS multi-satuan 850 SKU, tutup kasir blind cash count selisih Rp 0, & Bot Telegram Anti-Fraud Owner).";
+    }
+    if (low.includes("kpr") || low.includes("properti") || low.includes("property")) {
+      return isEn
+        ? "**Property Financial System (Subsidized KPR)** covers 6 modules for 120-unit FLPP developers: S-Curve, RAB approvals, HPP simulation, KYG & >90-day bank retention tracking, giving 5-second executive cash visibility."
+        : "**Property Financial System (Subsidi KPR)** terdiri dari 6 modul untuk developer rumah subsidi (Kurva S, approval RAB, simulasi HPP, KYG & retensi bank >90 hari) agar kondisi kas terbaca dalam 5 detik.";
+    }
+    if (low.includes("harga") || low.includes("biaya") || low.includes("price") || low.includes("cost") || low.includes("order") || low.includes("buat")) {
+      return isEn
+        ? "Custom system pricing & timelines depend on your workflow complexity. Click **Chat WA** (https://wa.me/6283865643727) or fill out the contact form below to discuss your needs directly with Daniswara."
+        : "Estimasi biaya & waktu pembuatan sistem custom menyesuaikan alur bisnis Anda. Silakan klik tombol **Chat WA** (https://wa.me/6283865643727) atau isi form di bagian **Hubungi Saya** untuk diskusi langsung dengan Daniswara.";
+    }
+    return isEn
+      ? "Daniswara builds operational dashboards, POS/stock control, financial monitoring, and AI automation (PHR, Clinic, KPR, O&G Tender, Building Material Store, Mudah Catat). Tell me your business type or click **Chat WA** (https://wa.me/6283865643727) for a quick consultation!"
+      : "Daniswara membantu memetakan alur kerja dan membangun sistem operasional (dashboard keuangan, kasir POS, kontrol stok anti-fraud, monitoring kontrak, hingga bot AI). Ceritakan bidang bisnis Anda atau klik **Chat WA** (https://wa.me/6283865643727) untuk konsultasi langsung!";
+  }
+
+  async function sendAiQuestion(question) {
+    const q = String(question || "").trim();
+    if (!q || aiState.busy) return;
+
+    const s = getAiStrings();
+    if (aiState.turnCount >= aiState.maxTurns) {
+      appendAiBubble("bot", s.limitMsg);
+      return;
+    }
+
+    aiState.busy = true;
+    if (aiSend) aiSend.disabled = true;
+    appendAiBubble("user", q);
+    if (aiInput) aiInput.value = "";
+    const thinkingEl = appendAiBubble("bot", s.thinking, true);
+
+    let reply = "";
+    const proxyUrl = (DATA.aiProxyUrl || "").trim();
+
+    if (proxyUrl) {
+      try {
+        const res = await fetch(proxyUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            message: q,
+            history: aiState.history.slice(-4),
+            lang: state.lang,
+          }),
+        });
+        const json = await res.json();
+        if (json && json.reply) reply = String(json.reply).trim();
+      } catch (_) {
+        // Fallback smoothly if proxy unreachable
+      }
+    }
+
+    if (!reply) {
+      reply = localAiFallback(q);
+    }
+
+    if (thinkingEl) {
+      thinkingEl.classList.remove("is-thinking");
+      thinkingEl.innerHTML = formatAiText(reply);
+    }
+
+    aiState.history.push({ role: "user", text: q }, { role: "model", text: reply });
+    aiState.turnCount += 1;
+    aiState.busy = false;
+    if (aiSend) aiSend.disabled = false;
+    if (aiMessages) aiMessages.scrollTop = aiMessages.scrollHeight;
+  }
+
+  function openAiPanel() {
+    if (!aiPanel) return;
+    if (!aiState.initialized) {
+      appendAiBubble("bot", getAiStrings().greeting);
+      renderAiChips();
+      aiState.initialized = true;
+    }
+    aiPanel.hidden = false;
+    if (fabAi) fabAi.setAttribute("aria-expanded", "true");
+    if (aiInput) aiInput.focus();
+  }
+
+  function closeAiPanel() {
+    if (!aiPanel) return;
+    aiPanel.hidden = true;
+    if (fabAi) fabAi.setAttribute("aria-expanded", "false");
+  }
+
+  if (fabAi) {
+    fabAi.addEventListener("click", () => {
+      if (aiPanel && aiPanel.hidden) openAiPanel();
+      else closeAiPanel();
+    });
+  }
+  if (aiClose) aiClose.addEventListener("click", closeAiPanel);
+  if (aiForm) {
+    aiForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendAiQuestion(aiInput ? aiInput.value : "");
+    });
+  }
+  if (aiChips) {
+    aiChips.addEventListener("click", (e) => {
+      const btn = e.target instanceof Element ? e.target.closest("[data-ai-chip]") : null;
+      if (btn) sendAiQuestion(btn.getAttribute("data-ai-chip"));
     });
   }
 

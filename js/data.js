@@ -3,6 +3,9 @@
    ========================================================================== */
 
 window.PORTFOLIO_DATA = {
+  // Paste Google Apps Script Web App URL (/exec) di sini agar Tanya AI terhubung ke Gemini API
+  aiProxyUrl: "",
+
   assets: {
     portraitCutout: "assets/portrait/daniswara-hero-cutout.webp",
     figure3d: "assets/portrait/hero-3d-figure.jpg",
@@ -73,6 +76,9 @@ window.PORTFOLIO_DATA = {
       "modal.cta": "Diskusikan sistem serupa",
       "modal.close": "Tutup",
       "fab.wa": "Chat WA",
+      "fab.ai": "Tanya AI",
+      "ai.title": "Asisten AI Daniswara",
+      "ai.sub": "Tanya proyek, sistem bisnis, atau pengalaman",
       labels: {
         problem: "Masalah",
         solution: "Solusi",
@@ -151,6 +157,9 @@ window.PORTFOLIO_DATA = {
       "modal.cta": "Discuss a similar system",
       "modal.close": "Close",
       "fab.wa": "WhatsApp",
+      "fab.ai": "Ask AI",
+      "ai.title": "Daniswara's AI Assistant",
+      "ai.sub": "Ask about projects, systems, or experience",
       labels: {
         problem: "Problem",
         solution: "Solution",

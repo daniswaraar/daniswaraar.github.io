@@ -438,4 +438,22 @@ window.PORTFOLIO_DATA = {
     title: { id: 'S.T. Teknik Perminyakan · UPN "Veteran" Yogyakarta', en: 'B.Eng. Petroleum Engineering · UPN "Veteran" Yogyakarta' },
     sub: { id: "2019 - 2023 · IPK 3,36 / 4,00 · Akreditasi A", en: "2019 - 2023 · GPA 3.36 / 4.00 · Accreditation A" },
   },
+
+  journeySkills: {
+    heading: { id: "Keahlian & Kompetensi Utama", en: "Core Competencies & Stack" },
+    groups: [
+      {
+        label: { id: "Operasional & Hulu Migas", en: "Upstream & Commercial Governance" },
+        items: ["PTK-007 Rev. 5", "Contract & Mitigation", "Commercial Bidding (ITB)", "Drilling & Well Intervention", "SMK3 / CSMS / ISO"],
+      },
+      {
+        label: { id: "Sistem & Dashboard Bisnis", en: "Business Systems & Dashboards" },
+        items: ["Alur Kerja & ERP", "Kontrol Stok & POS", "RAB & Cashflow", "Python", "SQLite / PostgreSQL", "HTML / CSS / JS"],
+      },
+      {
+        label: { id: "Otomasi & Pelaporan", en: "Automation & Reporting" },
+        items: ["n8n Workflow", "Telegram Bot API", "Automated Reporting", "SharePoint RBAC"],
+      },
+    ],
+  },
 };

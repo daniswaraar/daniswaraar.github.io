@@ -43,6 +43,7 @@
   const galleryGrid = document.getElementById("gallery-grid");
   const timelineList = document.getElementById("timeline-list");
   const eduCard = document.getElementById("edu-card");
+  const journeySkills = document.getElementById("journey-skills");
 
   const modal = document.getElementById("project-modal");
   const modalPanel = modal.querySelector(".modal-panel");
@@ -115,6 +116,7 @@
   }
 
   function renderSkills() {
+    if (!skillFilters || !skillsGrid) return;
     skillFilters.innerHTML = DATA.skillCategories
       .map((c) => {
         const active = c.id === state.skillFilter;
@@ -333,6 +335,24 @@
       <p>${esc(DATA.education.sub[state.lang])}</p>
     `;
 
+    if (journeySkills && DATA.journeySkills) {
+      journeySkills.innerHTML = `
+        <h3 class="jsk-title">${esc(DATA.journeySkills.heading[state.lang])}</h3>
+        ${DATA.journeySkills.groups
+          .map(
+            (g) => `
+          <div class="jsk-group">
+            <span class="jsk-group-label">${esc(g.label[state.lang])}</span>
+            <div class="jsk-pills">
+              ${g.items.map((it) => `<span class="jsk-pill">${esc(it)}</span>`).join("")}
+            </div>
+          </div>
+        `
+          )
+          .join("")}
+      `;
+    }
+
     timelineList.innerHTML = DATA.experience
       .map(
         (e) => `
@@ -485,7 +505,7 @@
   }
 
   // Scroll progress bar & active nav pill
-  const sectionIds = ["home", "about", "skills", "projects", "certifications", "gallery", "experience"];
+  const sectionIds = ["home", "about", "projects", "certifications", "gallery", "experience"];
   function onScroll() {
     const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
     const pct = Math.min(Math.max((window.scrollY / max) * 100, 0), 100);

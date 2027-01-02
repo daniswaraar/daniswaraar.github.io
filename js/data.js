@@ -221,17 +221,17 @@ window.PORTFOLIO_DATA = {
         en: "6-module financial control dashboard for subsidized FLPP housing developers (120 units): S-Curve, budget approvals, HPP simulation, KYG loans, and bank retention.",
       },
       problem: {
-        id: "Harga jual subsidi dipatok tetap, sementara kebocoran RAB di lapangan dan dana retensi bank >90 hari sering menggerus kas developer.",
-        en: "Fixed subsidized pricing leaves zero margin for field budget overruns or 10-15% bank retention funds locked past 90 days.",
+        id: "Harga jual subsidi dipatok tetap, sementara **kebocoran RAB di lapangan** dan **dana retensi bank >90 hari** sering menggerus kas developer.",
+        en: "Fixed subsidized pricing leaves zero margin for **field budget overruns** or **10-15% bank retention funds locked past 90 days**.",
       },
       solution: {
-        id: "Merancang 6 modul terpadu: Executive Overview (Kurva S), Antrean Approval RAB, Simulasi HPP What-If, Tracking KYG & Retensi Bank, Pipeline Kavling, dan Tracker Legalitas BPN.",
-        en: "Designed 6 unified modules: Executive S-Curve, Budget Approval Queue, What-If HPP Simulation, KYG & Retention Aging, Plot Pipeline, and BPN Legal Tracker.",
+        id: "Merancang **6 modul terpadu**: Executive Overview (**Kurva S**), **Antrean Approval RAB**, **Simulasi HPP What-If**, Tracking **KYG & Retensi Bank**, Pipeline Kavling, dan Tracker Legalitas BPN.",
+        en: "Designed **6 unified modules**: Executive **S-Curve**, **Budget Approval Queue**, **What-If HPP Simulation**, **KYG & Retention Aging**, Plot Pipeline, and BPN Legal Tracker.",
       },
       tools: "Web Dashboard · Financial Modeling · S-Curve & Cashflow Logic",
       impact: {
-        id: "Kondisi kas, pos over-budget, dan dana retensi aging >90 hari terbaca dalam 5 detik.",
-        en: "Cash health, over-budget lines, and >90-day bank retentions become visible in 5 seconds.",
+        id: "**Kondisi kas, pos over-budget, dan dana retensi aging >90 hari** terbaca eksekutif dalam **5 detik**.",
+        en: "**Cash health, over-budget lines, and >90-day bank retentions** become visible to executives in **5 seconds**.",
       },
       images: [
         { src: "assets/projects/kpr/01-executive-overview.jpg", tab: "Overview", caption: { id: "Tab 1: Executive Overview, Kurva S & P&L Proyek", en: "Tab 1: Executive Overview, S-Curve & P&L" } },
@@ -255,17 +255,17 @@ window.PORTFOLIO_DATA = {
         en: "Unified clinic platform (Desktop & Mobile): Revenue dashboard, POS + WhatsApp receipts, BOM stock auto-deduction, medical notes, WA promos, and therapist commissions.",
       },
       problem: {
-        id: "Pencatatan kasir, pemakaian bahan habis pakai (BOM), komisi terapis, dan follow-up pasien yang terpisah membuat omzet harian rawan selisih dan stok sering telat belanja.",
-        en: "Disconnected billing, consumables tracking, therapist commission logs, and patient follow-ups caused revenue discrepancies and late stock reorders.",
+        id: "Pencatatan kasir, pemakaian **bahan habis pakai (BOM)**, **komisi terapis**, dan follow-up pasien yang terpisah membuat **omzet harian rawan selisih** dan stok sering telat belanja.",
+        en: "Disconnected billing, **consumables (BOM)** tracking, **therapist commission logs**, and patient follow-ups caused **revenue discrepancies** and late stock reorders.",
       },
       solution: {
-        id: "Merancang 6 modul terpadu + tampilan mobile owner: Ringkasan Operasional, Kasir POS (struk WA/thermal), Manajemen Stok & Resep BOM, Catatan Medis Dokter, Database Pasien & Promo WA 1-klik, dan Rekap Komisi Terapis otomatis.",
-        en: "Designed 6 unified modules + mobile owner view: Executive Dashboard, POS (WA/thermal receipts), BOM Stock Auto-Deduct, Doctor Medical Notes, 1-Click WA Patient Promos, and automated Therapist Commission Recaps.",
+        id: "Merancang **6 modul terpadu + tampilan mobile owner**: Ringkasan Operasional, **Kasir POS (struk WA/thermal)**, Manajemen **Stok & Resep BOM**, Catatan Medis Dokter, **Promo WA 1-klik**, dan **Rekap Komisi Terapis otomatis**.",
+        en: "Designed **6 unified modules + mobile owner view**: Executive Dashboard, **POS (WA/thermal receipts)**, **BOM Stock Auto-Deduct**, Doctor Medical Notes, **1-Click WA Patient Promos**, and automated **Therapist Commission Recaps**.",
       },
       tools: "POS & Billing · BOM Stock Auto-Deduct · WhatsApp Promo · Therapist Commission · Mobile View",
       impact: {
-        id: "Transaksi kasir langsung memotong stok bahan & menghitung komisi terapis otomatis dalam satu pintu, lengkap dengan ekspor Excel untuk pembukuan owner.",
-        en: "Every cashier checkout automatically deducts BOM stock and logs therapist commissions in one unified workflow, with 1-click Excel reporting.",
+        id: "Transaksi kasir langsung **memotong stok bahan & menghitung komisi terapis otomatis** dalam satu pintu, lengkap dengan **ekspor Excel** untuk pembukuan owner.",
+        en: "Every cashier checkout automatically **deducts BOM stock and logs therapist commissions** in one unified workflow, with **1-click Excel reporting**.",
       },
       images: [
         { src: "assets/projects/clinic/01-dashboard.jpg", caption: { id: "Dashboard Ringkasan Operasional: Omzet Harian/Bulanan, Transaksi & Komisi", en: "Operational Summary Dashboard: Daily/Monthly Revenue, Transactions & Commissions" } },
@@ -296,13 +296,13 @@ window.PORTFOLIO_DATA = {
         en: "Tracking hundreds of drilling contracts and amendments across Zona 1, Zona 4, Zona Rokan, and Regional 1 relied on fragmented spreadsheets, creating risks of drilling spud-in delays that cause **millions of dollars in company losses**.",
       },
       solution: {
-        id: "Membangun sistem web arsitektur hibrida (Python Flask + SQLite lokal & SharePoint REST/SSO) dengan sistem prediksi habis kontrak (early warning) untuk memicu early tender & amandemen, konversi consumption rate ke tanggal habis nilai, peta strategi Gantt 18 bulan, analitik bottleneck per tahap, manajemen vendor, dan audit trail RBAC.",
-        en: "Built a hybrid web platform (Python Flask + local SQLite & SharePoint REST/SSO) with an automated contract-expiry early warning system to trigger early tenders & amendments, burn-rate value-depletion forecasting, 18-month strategy Gantt maps, stage bottleneck analytics, vendor directory, and RBAC audit trails.",
+        id: "Membangun sistem web arsitektur hibrida (**Python Flask + SQLite & SharePoint REST/SSO**) dengan **sistem prediksi habis kontrak (early warning)** untuk memicu **early tender & amandemen**, konversi consumption rate ke tanggal habis nilai, **peta strategi Gantt 18 bulan**, analitik bottleneck per tahap, manajemen vendor, dan audit trail RBAC.",
+        en: "Built a hybrid web platform (**Python Flask + SQLite & SharePoint REST/SSO**) with an automated **contract-expiry early warning system** to trigger **early tenders & amendments**, burn-rate value-depletion forecasting, **18-month strategy Gantt maps**, stage bottleneck analytics, vendor directory, and RBAC audit trails.",
       },
       tools: "Python Flask · SQLite · SharePoint SSO/REST · Chart.js · Vanilla JS · RBAC & Audit Trail",
       impact: {
-        id: "Hemat ~Rp 1,3 Miliar/tahun biaya software vendor eksternal & risiko keterlambatan Contract In Place turun dari ~30% menjadi <5%. Catatan: seluruh screenshot menggunakan data dummy dengan angka & tahapan disensor.",
-        en: "~IDR 1.3B/year external vendor software cost avoidance & late Contract In Place risk cut from ~30% to <5%. Note: all screenshots display anonymized dummy data with figures and steps redacted.",
+        id: "**Hemat ~Rp 1,3 Miliar/tahun** biaya software vendor eksternal & risiko keterlambatan turun dari **~30% menjadi <5%**. Catatan: seluruh screenshot menggunakan **data dummy** dengan angka & tahapan disensor.",
+        en: "**~IDR 1.3B/year** external vendor software cost avoidance & late contract risk cut from **~30% to <5%**. Note: all screenshots display **anonymized dummy data** with figures and steps redacted.",
       },
       images: [
         { src: "assets/projects/phr/01-welcome.jpg", caption: { id: "Layar Sambutan (Welcome Curtain) dengan ilustrasi isometrik drilling rig · Data Dummy", en: "Welcome Curtain featuring isometric drilling rig illustration · Dummy Data" } },
@@ -330,17 +330,17 @@ window.PORTFOLIO_DATA = {
         en: "End-to-end tender tracking dashboard paired with automated compliance checklists & document generation via n8n / Telegram.",
       },
       problem: {
-        id: "Persiapan tender rig bernilai tinggi melibatkan banyak divisi; satu dokumen terlewat dapat memicu diskualifikasi.",
-        en: "High-value rig tenders involve multiple divisions where one missed document risks disqualification.",
+        id: "Persiapan **tender rig bernilai tinggi** melibatkan banyak divisi; **satu dokumen terlewat dapat memicu diskualifikasi**.",
+        en: "**High-value rig tenders** involve multiple divisions where **one missed document risks disqualification**.",
       },
       solution: {
-        id: "Dashboard pipeline tender terhubung workflow n8n & bot Telegram untuk pengingat checklist PIC dan generate draft dokumen.",
-        en: "Tender pipeline dashboard wired to n8n workflows & a Telegram bot for PIC checklists and rapid document drafting.",
+        id: "**Dashboard pipeline tender** terhubung workflow **n8n & bot Telegram** untuk **pengingat checklist PIC** dan **generate draft dokumen** otomatis.",
+        en: "**Tender pipeline dashboard** wired to **n8n workflows & a Telegram bot** for automated **PIC checklists** and **rapid document drafting**.",
       },
       tools: "Tender Dashboard · n8n · Telegram Bot API · PTK-007 Logic",
       impact: {
-        id: "Menjaga kepatuhan submit 100% tepat waktu dan mempercepat verifikasi kesiapan lintas divisi.",
-        en: "Supports 100% on-time bid compliance and faster cross-divisional readiness checks.",
+        id: "Menjaga **kepatuhan submit 100% tepat waktu** dan mempercepat verifikasi kesiapan lintas divisi.",
+        en: "Supports **100% on-time bid compliance** and faster cross-divisional readiness checks.",
       },
       images: [],
       assetFolder: "assets/projects/tender/",
@@ -359,17 +359,17 @@ window.PORTFOLIO_DATA = {
         en: "Automated stock control for hundreds of multi-unit SKUs (bags, rods, boxes) with low-stock reorder alerts.",
       },
       problem: {
-        id: "Konversi satuan rumit dan pergerakan barang cepat membuat stok fisik sering meleset dari catatan manual.",
-        en: "Complex unit conversions and fast-moving SKUs frequently cause stockouts and manual record mismatches.",
+        id: "**Konversi satuan rumit** dan pergerakan barang cepat membuat **stok fisik sering meleset** dari catatan manual.",
+        en: "**Complex unit conversions** and fast-moving SKUs frequently cause **stockouts and manual record mismatches**.",
       },
       solution: {
-        id: "Merancang sistem stock control dengan konversi UOM otomatis, input masuk-keluar cepat, dan notifikasi stok minimum.",
-        en: "Designed stock control with automatic UOM conversion, fast inbound/outbound logging, and reorder notifications.",
+        id: "Merancang sistem stock control dengan **konversi UOM otomatis**, input masuk-keluar cepat, dan **notifikasi stok minimum (reorder point)**.",
+        en: "Designed stock control with **automatic UOM conversion**, fast inbound/outbound logging, and **reorder-point notifications**.",
       },
       tools: "Inventory Control · Multi-UOM Conversion · Automated Alerts",
       impact: {
-        id: "Mencegah kehabisan material laris dan memberi pemilik visibilitas gudang dalam satu layar.",
-        en: "Prevents stockouts on core materials and gives owners single-screen warehouse visibility.",
+        id: "**Mencegah kehabisan material laris** dan memberi pemilik **visibilitas gudang dalam satu layar**.",
+        en: "**Prevents stockouts on core materials** and gives owners **single-screen warehouse visibility**.",
       },
       images: [],
       assetFolder: "assets/projects/stock/",

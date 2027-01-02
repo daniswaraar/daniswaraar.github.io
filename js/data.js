@@ -181,10 +181,11 @@ window.PORTFOLIO_DATA = {
   ],
 
   impact: [
-    { val: "190+", lbl: { id: "Kontrak aktif migas & 200+ mitigasi tender (PHR)", en: "Active O&G contracts & 200+ tender mitigations (PHR)" } },
-    { val: "~Rp 1,3 M", lbl: { id: "Estimasi hemat biaya software/tahun (PHR)", en: "Estimated annual software cost avoidance (PHR)" } },
-    { val: "USD 175M", lbl: { id: "Nilai kontrak tender rig tertinggi (PDSI)", en: "Largest rig tender contract supported (PDSI)" } },
-    { val: "30% -> <5%", lbl: { id: "Penurunan risiko keterlambatan Contract In Place", en: "Reduction in late Contract In Place risk" } },
+    { val: "~Rp 1,3 M/thn", lbl: { id: "Hemat biaya software vendor in-house (PHR)", en: "In-house vendor software cost avoidance (PHR)" } },
+    { val: "0% Error", lbl: { id: "Gagal administrasi & 100% on-time submit tender (O&G)", en: "Admin disqualifications & 100% on-time tender submits (O&G)" } },
+    { val: "Selisih Rp 0", lbl: { id: "Tutup kebocoran stok & kasir blind cash count (Toko Bangunan)", en: "Zero stock & cashier leakage via blind cash count (Retail)" } },
+    { val: "5 Detik", lbl: { id: "Baca kas, RAB over-budget & retensi bank >90 hari (KPR)", en: "Instant view of cash, RAB overruns & >90d bank retention (KPR)" } },
+    { val: "Auto-Sync", lbl: { id: "1 klik kasir potong stok BOM & hitung komisi terapis (Klinik)", en: "1-click POS auto-deducts BOM stock & therapist commissions (Clinic)" } },
   ],
 
   skillCategories: [

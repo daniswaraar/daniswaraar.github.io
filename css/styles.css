@@ -2436,6 +2436,10 @@ button:not(:disabled),
   }
 }
 
+.mobile-swipe-hint {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .about-photo-tall {
     display: none;
@@ -2527,11 +2531,71 @@ button:not(:disabled),
     gap: 10px;
   }
 
-  .projects-bento,
   .gallery-grid,
   .year-group,
   .case-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mobile-swipe-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .projects-bento {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 14px;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+
+  .projects-bento::-webkit-scrollbar {
+    display: none;
+  }
+
+  .projects-bento .proj-card {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  .proj-body {
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .proj-title {
+    font-size: 16.5px;
+    line-height: 1.28;
+  }
+
+  .proj-desc {
+    font-size: 13px;
+    line-height: 1.48;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .proj-foot {
+    padding-top: 10px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+
+  .proj-stack {
+    display: none;
   }
 
   .about-impact-strip {

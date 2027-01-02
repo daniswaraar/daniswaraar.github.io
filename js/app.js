@@ -1124,7 +1124,9 @@
           }),
         });
         const json = await res.json();
-        if (json && json.reply) reply = String(json.reply).trim();
+        if (json && json.reply && !String(json.reply).includes("(HTTP ")) {
+          reply = String(json.reply).trim();
+        }
       } catch (_) {
         // Fallback smoothly if proxy times out (>12s) or unreachable
       } finally {

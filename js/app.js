@@ -251,48 +251,64 @@
       (c) => state.certFilter === "all" || c.cat === state.certFilter
     );
 
-    certsBody.innerHTML = filtered
-      .map(
-        (r) => `
-        <article class="cert-slide">
+    const buildCard = (r, isClone = false) => `
+      <article class="cert-slide">
+        ${
+          r.img
+            ? `<button type="button" class="cert-thumb-btn" data-open-img="${esc(
+                r.img
+              )}" data-open-cap="${esc(r.name[state.lang])}" ${
+                isClone ? 'tabindex="-1"' : ""
+              } aria-label="${esc(r.name[state.lang])}">
+                <img src="${esc(r.img)}" alt="${
+                isClone ? "" : esc(r.name[state.lang])
+              }" width="480" height="330" loading="lazy" />
+              </button>`
+            : `<div class="cert-thumb-placeholder">
+                <strong>${esc(r.tag)}</strong>
+                <span>${esc(r.year)}</span>
+              </div>`
+        }
+        <div class="cert-slide-body">
+          <div class="cert-slide-top">
+            <span class="cert-tag">${esc(r.tag)}</span>
+            <span class="cert-year-badge">${esc(r.year)}</span>
+          </div>
+          <h4 class="cert-title">${esc(r.name[state.lang])}</h4>
+          <p class="cert-meta">${esc(r.meta)}</p>
           ${
             r.img
-              ? `<button type="button" class="cert-thumb-btn" data-open-img="${esc(
-                  r.img
-                )}" data-open-cap="${esc(r.name[state.lang])}" aria-label="${esc(
-                  r.name[state.lang]
-                )}">
-                  <img src="${esc(r.img)}" alt="${esc(r.name[state.lang])}" width="480" height="330" loading="lazy" />
-                </button>`
-              : `<div class="cert-thumb-placeholder">
-                  <strong>${esc(r.tag)}</strong>
-                  <span>${esc(r.year)}</span>
+              ? `<div class="cert-slide-foot">
+                  <button type="button" class="cert-view-btn" data-open-img="${esc(
+                    r.img
+                  )}" data-open-cap="${esc(r.name[state.lang])}" ${
+                  isClone ? 'tabindex="-1"' : ""
+                }>${esc(lbl("viewCert"))}</button>
                 </div>`
+              : ""
           }
-          <div class="cert-slide-body">
-            <div class="cert-slide-top">
-              <span class="cert-tag">${esc(r.tag)}</span>
-              <span class="cert-year-badge">${esc(r.year)}</span>
-            </div>
-            <h4 class="cert-title">${esc(r.name[state.lang])}</h4>
-            <p class="cert-meta">${esc(r.meta)}</p>
-            ${
-              r.img
-                ? `<div class="cert-slide-foot">
-                    <button type="button" class="cert-view-btn" data-open-img="${esc(
-                      r.img
-                    )}" data-open-cap="${esc(r.name[state.lang])}">${esc(
-                    lbl("viewCert")
-                  )}</button>
-                  </div>`
-                : ""
-            }
-          </div>
-        </article>
-      `
-      )
-      .join("");
-    certsBody.scrollLeft = 0;
+        </div>
+      </article>
+    `;
+
+    const isAuto = state.certFilter === "all";
+    certsBody.classList.toggle("is-auto", isAuto);
+    const navWrap = document.querySelector(".carousel-nav");
+    if (navWrap) navWrap.hidden = isAuto;
+
+    if (isAuto) {
+      const groupHtml = filtered.map((r) => buildCard(r, false)).join("");
+      const cloneHtml = filtered.map((r) => buildCard(r, true)).join("");
+      certsBody.innerHTML = `
+        <div class="cert-marquee-track">
+          <div class="cert-marquee-group">${groupHtml}</div>
+          <div class="cert-marquee-group" aria-hidden="true">${cloneHtml}</div>
+        </div>
+      `;
+    } else {
+      certsBody.innerHTML = filtered.map((r) => buildCard(r, false)).join("");
+      certsBody.scrollLeft = 0;
+    }
   }
 
   function renderGallery() {

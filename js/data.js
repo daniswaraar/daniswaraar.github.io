@@ -360,7 +360,7 @@ window.PORTFOLIO_DATA = {
     { year: "2025", cat: "hse", tag: "ISO 45001", img: "assets/certs/iso45001.jpg", name: { id: "Sertifikasi Training ISO 45001:2018 Safety Management System Awareness", en: "ISO 45001:2018 Safety Management System Awareness" }, meta: "Feb 2025 · ID: 34746/OT/ISS/II/2025" },
     { year: "2025", cat: "hse", tag: "ISO 9001", img: "assets/certs/iso9001.jpg", name: { id: "Sertifikasi Training ISO 9001:2015 Quality Management System Awareness", en: "ISO 9001:2015 Quality Management System Awareness" }, meta: "Feb 2025 · ID: 34719/OT/ISS/II/2025" },
     { year: "2025", cat: "hse", tag: "ISO 14001", img: "assets/certs/iso14001.jpg", name: { id: "Sertifikasi Training ISO 14001:2015 Environmental Management System Awareness", en: "ISO 14001:2015 Environmental Management System Awareness" }, meta: "Feb 2025 · ID: 34692/OT/ISS/II/2025" },
-    { year: "2024", cat: "hse", tag: "CSMS", img: "", name: { id: "Sertifikasi Training Contractor Safety Management System (CSMS) in Oil & Gas", en: "Contractor Safety Management System (CSMS) in Oil & Gas Project" }, meta: "Sep 2024 · ID: 005.CSMSOGP.ALPHAPI.IX.2024" },
+    { year: "2024", cat: "hse", tag: "CSMS", img: "assets/certs/csms.jpg", name: { id: "Sertifikasi Training Contractor Safety Management System (CSMS) in Oil & Gas", en: "Contractor Safety Management System (CSMS) in Oil & Gas Project" }, meta: "Sep 2024 · ID: 005.CSMSOGP.ALPHAPI.IX.2024" },
   ],
 
   gallery: [

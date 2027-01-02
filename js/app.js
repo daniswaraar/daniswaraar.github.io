@@ -251,43 +251,48 @@
       (c) => state.certFilter === "all" || c.cat === state.certFilter
     );
 
-    const years = [...new Set(filtered.map((c) => c.year))];
-    certsBody.innerHTML = years
-      .map((yr) => {
-        const rows = filtered.filter((c) => c.year === yr);
-        return `
-          <div class="year-group">
-            <div class="year-label">${esc(yr)}</div>
-            <div class="cert-rows">
-              ${rows
-                .map(
-                  (r) => `
-                <article class="cert-item">
-                  <div>
-                    <h4 class="cert-title">${esc(r.name[state.lang])}</h4>
-                    <p class="cert-meta">${esc(r.meta)}</p>
-                  </div>
-                  <div class="cert-actions">
-                    <span class="cert-tag">${esc(r.tag)}</span>
-                    ${
-                      r.img
-                        ? `<button type="button" class="cert-view-btn" data-open-img="${esc(
-                            r.img
-                          )}" data-open-cap="${esc(r.name[state.lang])}">${esc(
-                            lbl("viewCert")
-                          )}</button>`
-                        : ""
-                    }
-                  </div>
-                </article>
-              `
-                )
-                .join("")}
+    certsBody.innerHTML = filtered
+      .map(
+        (r) => `
+        <article class="cert-slide">
+          ${
+            r.img
+              ? `<button type="button" class="cert-thumb-btn" data-open-img="${esc(
+                  r.img
+                )}" data-open-cap="${esc(r.name[state.lang])}" aria-label="${esc(
+                  r.name[state.lang]
+                )}">
+                  <img src="${esc(r.img)}" alt="${esc(r.name[state.lang])}" width="480" height="330" loading="lazy" />
+                </button>`
+              : `<div class="cert-thumb-placeholder">
+                  <strong>${esc(r.tag)}</strong>
+                  <span>${esc(r.year)}</span>
+                </div>`
+          }
+          <div class="cert-slide-body">
+            <div class="cert-slide-top">
+              <span class="cert-tag">${esc(r.tag)}</span>
+              <span class="cert-year-badge">${esc(r.year)}</span>
             </div>
+            <h4 class="cert-title">${esc(r.name[state.lang])}</h4>
+            <p class="cert-meta">${esc(r.meta)}</p>
+            ${
+              r.img
+                ? `<div class="cert-slide-foot">
+                    <button type="button" class="cert-view-btn" data-open-img="${esc(
+                      r.img
+                    )}" data-open-cap="${esc(r.name[state.lang])}">${esc(
+                    lbl("viewCert")
+                  )}</button>
+                  </div>`
+                : ""
+            }
           </div>
-        `;
-      })
+        </article>
+      `
+      )
       .join("");
+    certsBody.scrollLeft = 0;
   }
 
   function renderGallery() {
@@ -733,6 +738,17 @@
       { threshold: 0.08 }
     );
     sections.forEach((sec) => io.observe(sec));
+  }
+
+  const certPrev = document.getElementById("cert-prev");
+  const certNext = document.getElementById("cert-next");
+  if (certPrev && certNext && certsBody) {
+    certPrev.addEventListener("click", () => {
+      certsBody.scrollBy({ left: -340, behavior: "smooth" });
+    });
+    certNext.addEventListener("click", () => {
+      certsBody.scrollBy({ left: 340, behavior: "smooth" });
+    });
   }
 
   // Adika-style Hero Figure Toggle (Real Cutout Portrait <-> 3D Obsidian Bust)

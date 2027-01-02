@@ -281,9 +281,23 @@
         <div class="results-sheet">
           <div class="results-head">
             <h3 class="results-title" data-i18n="certs.sheetTitle">Kredensial Terverifikasi</h3>
-            <div class="sheet-filters" role="tablist" aria-label="Filter sertifikasi" id="cert-filters"></div>
+            <div class="results-controls">
+              <div class="sheet-filters" role="tablist" aria-label="Filter sertifikasi" id="cert-filters"></div>
+              <div class="carousel-nav" aria-label="Navigasi carousel sertifikat">
+                <button type="button" class="carousel-btn" id="cert-prev" aria-label="Geser sertifikat ke kiri">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M15 18l-6-6 6-6"></path>
+                  </svg>
+                </button>
+                <button type="button" class="carousel-btn" id="cert-next" aria-label="Geser sertifikat ke kanan">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 18l6-6-6-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
-          <div class="results-body" id="certs-body"></div>
+          <div class="cert-carousel-track" id="certs-body" tabindex="0" aria-label="Daftar sertifikat bergulir ke samping"></div>
         </div>
       </div>
     </section>

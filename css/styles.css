@@ -1477,62 +1477,164 @@ button:not(:disabled),
   border-color: var(--sheet-text);
 }
 
-.year-group {
-  display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
-  gap: 24px;
-  padding: 24px 0;
-  border-bottom: 1px solid var(--sheet-border);
-}
-
-.year-group:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.year-label {
-  font-size: 28px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  color: var(--sheet-text);
-}
-
-.cert-rows {
-  display: grid;
-  gap: 12px;
-}
-
-.cert-item {
+.results-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 14px 18px;
-  border-radius: 14px;
+  gap: 12px;
+}
+
+.carousel-nav {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.carousel-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--sheet-border);
+  background: var(--sheet-surface);
+  color: var(--sheet-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.carousel-btn:hover {
+  background: var(--sheet-text);
+  color: #ffffff;
+  border-color: var(--sheet-text);
+}
+
+.cert-carousel-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 22px 2px 14px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(13, 21, 38, 0.28) transparent;
+}
+
+.cert-carousel-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.cert-carousel-track::-webkit-scrollbar-thumb {
+  background: rgba(13, 21, 38, 0.28);
+  border-radius: 999px;
+}
+
+.cert-slide {
+  flex: 0 0 310px;
+  scroll-snap-align: start;
+  border-radius: 18px;
   background: var(--sheet-surface);
   border: 1px solid var(--sheet-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cert-slide:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(13, 21, 38, 0.12);
+}
+
+.cert-thumb-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #dfe4ec;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  border-bottom: 1px solid var(--sheet-border);
+}
+
+.cert-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.28s ease;
+}
+
+.cert-slide:hover .cert-thumb-btn img {
+  transform: scale(1.03);
+}
+
+.cert-thumb-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #e2e7ef;
+  border-bottom: 1px solid var(--sheet-border);
+  color: var(--sheet-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.cert-thumb-placeholder strong {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--sheet-text);
+  letter-spacing: -0.02em;
+}
+
+.cert-slide-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cert-slide-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cert-year-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sheet-muted);
 }
 
 .cert-title {
-  margin: 0 0 2px;
-  font-size: 15px;
+  margin: 0;
+  font-size: 14.5px;
   font-weight: 700;
+  line-height: 1.35;
   color: var(--sheet-text);
 }
 
 .cert-meta {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--sheet-muted);
 }
 
+.cert-slide-foot {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
 .cert-tag {
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--sheet-border);
-  font-size: 11.5px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: 700;
   color: var(--sheet-text);
 }
 

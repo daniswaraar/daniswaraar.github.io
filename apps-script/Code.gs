@@ -106,7 +106,8 @@ function doPost(e) {
       contents: contents,
       generationConfig: {
         temperature: 0.4,
-        maxOutputTokens: 320,
+        maxOutputTokens: 700,
+        thinkingConfig: { thinkingBudget: 0 },
       },
     };
 

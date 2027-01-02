@@ -212,7 +212,6 @@ window.PORTFOLIO_DATA = {
     { id: "all", label: { id: "Semua", en: "All" } },
     { id: "oilgas", label: { id: "Oil & Gas", en: "Oil & Gas" } },
     { id: "business", label: { id: "Sistem Bisnis", en: "Business Systems" } },
-    { id: "automation", label: { id: "Otomasi", en: "Automation" } },
   ],
 
   projects: [

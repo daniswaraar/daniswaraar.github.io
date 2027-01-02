@@ -33,8 +33,8 @@ window.PORTFOLIO_DATA = {
       "hero.pill5": "Dashboard",
       "hero.card1Val": "Hemat ~Rp 1,3 M/thn",
       "hero.card1": "Sistem kontrol 190+ kontrak dibangun in-house (PHR)",
-      "hero.card2Val": "Telat 30% -> <5%",
-      "hero.card2": "Perbaikan alur kerja & kontrol tenggat otomatis",
+      "hero.card2Val": "Selisih Rp 0",
+      "hero.card2": "Tutup kebocoran stok & kasir blind cash count (Toko Bangunan)",
       "about.hl1": "Saya bongkar alur bisnis yang rumit,",
       "about.hl2": "lalu bangun sistem kerja yang rapi & terukur.",
       "about.copy":
@@ -108,8 +108,8 @@ window.PORTFOLIO_DATA = {
       "hero.pill5": "Dashboards",
       "hero.card1Val": "~IDR 1.3B / yr saved",
       "hero.card1": "In-house control system for 190+ contracts (PHR)",
-      "hero.card2Val": "30% -> <5% delays",
-      "hero.card2": "Automated workflow & deadline governance",
+      "hero.card2Val": "Zero Variance",
+      "hero.card2": "Zero stock & cashier leakage via blind cash count (Retail)",
       "about.hl1": "I dissect messy business workflows,",
       "about.hl2": "and turn them into reliable operating systems.",
       "about.copy":
